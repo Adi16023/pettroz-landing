@@ -18,7 +18,7 @@ export function ButtonLink({
       href={href}
       className={cn(
         "group inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-center transition-[background-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 active:translate-y-0",
-        variant === "primary" && "bg-primary text-primary-foreground shadow-[0_4px_12px_#d9302218] hover:bg-primary/90 hover:shadow-[0_6px_20px_#d9302226]",
+        variant === "primary" && "bg-primary text-primary-foreground shadow-[0_4px_12px_#f3732133] hover:bg-primary/90 hover:shadow-[0_6px_20px_#f373224d]",
         variant === "navy" && "bg-navy text-navy-foreground hover:bg-navy/90",
         variant === "ghost" && "border border-border bg-transparent text-navy hover:bg-muted",
         className,

@@ -67,7 +67,7 @@ export function SiteHeader() {
               href="/"
               onClick={goHome}
               className="relative z-20 shrink-0"
-              aria-label="Petrozz home"
+              aria-label="Fintoz home"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/pettroz-bl.svg" alt="Fintoz" className="h-8 w-auto" />
@@ -79,7 +79,7 @@ export function SiteHeader() {
               <div className="hidden items-center gap-5 sm:flex">
                 <Link
                   href="/book-demo"
-                  className="inline-flex min-h-11 items-center gap-3 rounded-full bg-primary px-5 text-xs font-semibold whitespace-nowrap text-white shadow-[0_4px_12px_#d9302218] transition-colors hover:bg-primary/90"
+                  className="inline-flex min-h-11 items-center gap-3 rounded-full bg-primary px-5 text-xs font-semibold whitespace-nowrap text-white shadow-[0_4px_12px_#f3732133] transition-colors hover:bg-primary/90"
                 >
                   Book a free demo <ArrowUpRight className="size-3.5" />
                 </Link>

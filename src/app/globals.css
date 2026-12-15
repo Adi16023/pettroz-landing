@@ -20,14 +20,14 @@
   --background: #faf9f6;
   --foreground: #343640;
   --card: #ffffff;
-  --primary: #d93022;
+  --primary: #f37321;
   --primary-foreground: #ffffff;
   --navy: #1a1c29;
   --navy-foreground: #ffffff;
   --muted: #f0efeb;
   --muted-foreground: #656773;
   --border: #e6e5e1;
-  --ring: #e63425;
+  --ring: #fcba74;
 }
 
 @layer base {
@@ -65,7 +65,7 @@
     overflow-x: clip;
   }
   ::selection {
-    background: #f9ccc5;
+    background: #fde3c3;
     color: #1a1c29;
   }
   :focus-visible {
@@ -132,7 +132,7 @@
 }
 
 .hero-wash {
-  background: radial-gradient(ellipse at 75% 35%, #f8ddd0 0%, #f4ece2 40%, #f0eee8 75%);
+  background: radial-gradient(ellipse at 75% 35%, #fde6c8 0%, #f6ecdc 40%, #f0eee8 75%);
 }
 
 .dashboard-shadow {
@@ -612,13 +612,13 @@ details[open] .faq-plus {
 }
 
 .blog-prose a {
-  color: var(--primary, #e11d48);
+  color: var(--primary, #f37321);
   text-decoration: underline;
   text-underline-offset: 2px;
 }
 
 .blog-prose blockquote {
-  border-left: 3px solid var(--primary, #e11d48);
+  border-left: 3px solid var(--primary, #f37321);
   margin: 1rem 0;
   padding-left: 1rem;
 }
