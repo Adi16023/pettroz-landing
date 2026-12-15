@@ -34,7 +34,7 @@ const storyPoints: { title: string; text: string; Icon: IconComponent }[] = [
   },
   {
     title: "The Goal",
-    text: "To make fuel retail simpler, smarter and more efficient for every station that uses Petrozz.",
+    text: "To make fuel retail simpler, smarter and more efficient for every station that uses Fintoz software.",
     Icon: CheckCircle2,
   },
 ];
@@ -125,7 +125,7 @@ export default function AboutPage() {
             <span className="text-primary">moving.</span>
           </h1>
           <p className="mt-6 max-w-lg text-base leading-[1.8] text-muted-foreground">
-            Petrozz builds practical software for petrol pump operations and workforce management —
+            Fintoz builds practical software for petrol pump operations and workforce management —
             helping stations organise sales, stock, people and finances with clarity and control.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
@@ -172,12 +172,12 @@ export default function AboutPage() {
               <span className="text-primary">Fuel Retail.</span>
             </h2>
             <p className="mt-5 text-sm leading-7 text-muted-foreground">
-              Petrozz started with a simple observation: fuel stations run on speed, trust and daily
+              Fintoz started with a simple observation: fuel stations run on speed, trust and daily
               accountability — yet too many still rely on registers, WhatsApp threads and disconnected
               tools.
             </p>
             <p className="mt-4 text-sm leading-7 text-muted-foreground">
-              We built Petrozz to bring those operations into one connected platform, designed around
+              We built Petrozz, our petrol pump management product, to bring those operations into one connected platform, designed around
               how stations actually work from morning open to night close.
             </p>
           </div>
@@ -264,7 +264,7 @@ export default function AboutPage() {
               <span className={`inline-flex size-12 items-center justify-center rounded-2xl ${wash}`}>
                 <Icon aria-hidden="true" className="size-6" strokeWidth={1.6} />
               </span>
-              <h3 className="mt-5 text-xl font-semibold tracking-tight text-navy">{product.name.replace("Petrozz ", "")}</h3>
+              <h3 className="mt-5 text-xl font-semibold tracking-tight text-navy">{product.name.replace(/^(Petrozz|Amigozz) /, "")}</h3>
               <p className="mt-3 max-w-md text-sm leading-7 text-muted-foreground">{product.short}</p>
               <Link
                 href={product.href}
@@ -283,7 +283,7 @@ export default function AboutPage() {
           <div className="lg:sticky lg:top-28">
             <h2 className="section-title mt-0">A Long-Term Partner for Your Station.</h2>
             <p className="mt-5 max-w-md text-sm leading-7 text-muted-foreground">
-              Petrozz is built to stay with your station beyond setup — with guidance, support and
+              Fintoz is built to stay with your station beyond setup — with guidance, support and
               product improvements as your operations grow.
             </p>
           </div>
@@ -367,7 +367,7 @@ export default function AboutPage() {
 
       <CtaBand
         title="Let's Build a Smarter Fuel Business Together."
-        text="See how Petrozz can organise your station operations, workforce and daily decisions in one place."
+        text="See how Fintoz can organise your station operations, workforce and daily decisions in one place."
         primary={{ href: "/book-demo", label: "Book a Demo" }}
         secondary={{ href: "/contact", label: "Talk to our team" }}
       />

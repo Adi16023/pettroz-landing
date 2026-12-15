@@ -126,7 +126,7 @@ export default async function HelpArticlePage({ params }: PageProps<"/help-centr
               </ul>
             ) : null}
             <div className="mt-4 flex flex-wrap items-center gap-3 text-sm text-white/80">
-              <span className="font-semibold text-white">Petrozz</span>
+              <span className="font-semibold text-white">Fintoz</span>
               {publishedLabel ? (
                 <>
                   <span aria-hidden="true" className="text-white/40">
@@ -150,11 +150,11 @@ export default async function HelpArticlePage({ params }: PageProps<"/help-centr
           ) : (
             <article className="w-full space-y-4 text-left text-sm leading-relaxed text-muted-foreground">
               <p>
-                This help article will walk through the matching setup in Petrozz. Keep role-based
+                This help article will walk through the matching setup in Fintoz. Keep role-based
                 access tight while you configure the first records.
               </p>
               <p>
-                If you need hands-on support after reading, contact the Petrozz team from the Contact
+                If you need hands-on support after reading, contact the Fintoz team from the Contact
                 page.
               </p>
             </article>

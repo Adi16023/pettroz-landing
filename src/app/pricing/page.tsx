@@ -13,7 +13,7 @@ export default function PricingPage() {
       <Kicker>Pricing</Kicker>
       <H1>Simple Pricing. Choose What Your Business Needs.</H1>
       <Lead>
-        Select the Petrozz product that fits your operations and team. Plans are billed in INR, with
+        Select the Fintoz product that fits your operations and team. Plans are billed in INR, with
         monthly and annual options. Final prices and entitlements are confirmed with sales — we do
         not invent subscription prices here.
       </Lead>
@@ -28,7 +28,7 @@ export default function PricingPage() {
           </ul>
           <p className="mt-4 text-sm text-muted-foreground">
             Plans cover operational modules, outlets, users, integrations, support, and whether
-            complete Attendance & Payroll is included.
+            complete Amigozz Attendance & Payroll is included.
           </p>
           <div className="mt-6 flex gap-3">
             <ButtonLink href="/book-demo">Book Demo</ButtonLink>
@@ -38,7 +38,7 @@ export default function PricingPage() {
           </div>
         </Card>
         <Card>
-          <h2 className="text-2xl font-semibold text-navy">Attendance & Payroll</h2>
+          <h2 className="text-2xl font-semibold text-navy">Amigozz Attendance & Payroll</h2>
           <p className="mt-2 text-sm text-muted-foreground">Configurable plans for:</p>
           <ul className="mt-4 space-y-2 text-sm">
             <li>• Small Businesses</li>

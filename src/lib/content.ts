@@ -1,5 +1,5 @@
 export const brand = {
-  name: "Petrozz",
+  name: "Fintoz",
   tagline: "Smarter Business. Simpler Management.",
   supportEmail: "hello@petrozz.com",
 };
@@ -43,10 +43,10 @@ export const products = {
   attendance: {
     slug: "attendance-payroll",
     href: "/products/attendance-payroll",
-    name: "Petrozz Attendance & Payroll",
+    name: "Amigozz Attendance & Payroll",
     short: "Advanced attendance, HR, workforce scheduling, leave, and salary management.",
     title: "Manage Your Workforce with Confidence.",
-    heroKicker: "PETROZZ ATTENDANCE & PAYROLL",
+    heroKicker: "AMIGOZZ ATTENDANCE & PAYROLL",
     hero: "Smart Attendance. Effortless Payroll. Better Workforce Management.",
     description:
       "Simplify employee attendance, shift scheduling, leave, overtime, and payroll. Enable GPS and selfie verification, automate salary calculations, and manage your workforce from anywhere. Designed for businesses of all sizes.",
@@ -1016,7 +1016,7 @@ export const fuelBrandPageContent = {
     {
       heading: "People, shifts and multi-outlet control",
       paragraphs: [
-        "Stations run on people. Shift rosters, attendance, leave and payroll affect both service quality and cost. Petrozz Attendance & Payroll capabilities—available as a standalone product or included on eligible pump plans—help organise employee records and working hours.",
+        "Stations run on people. Shift rosters, attendance, leave and payroll affect both service quality and cost. Amigozz Attendance & Payroll capabilities—available as a standalone product or included on eligible pump plans—help organise employee records and working hours.",
         "For groups running more than one outlet, multi-outlet views make it easier to compare sales, stock and performance without calling every manager for a WhatsApp summary. Role-based access keeps local teams focused while owners retain a central picture.",
         "Growth should not mean more chaos. A connected platform lets expanding dealers add outlets and staff without multiplying registers and spreadsheets.",
       ],
@@ -1070,7 +1070,7 @@ export const homeProductsIntro = {
   cards: [
     {
       product: "pump" as const,
-      label: "Petrol Pump Management",
+      label: "Petrozz Petrol Pump Management",
       title: "Complete Control Over Your Fuel Station.",
       text: "Manage sales, inventory, accounting, cash, credit customers and daily petrol pump operations — all in one platform.",
       href: "/products/petrol-pump-management",
@@ -1078,7 +1078,7 @@ export const homeProductsIntro = {
     },
     {
       product: "attendance" as const,
-      label: "Attendance & Payroll",
+      label: "Amigozz Attendance & Payroll",
       title: "Manage Your Workforce with Ease.",
       text: "Simplify employee attendance, shifts, leave, working hours and payroll with one organised workforce management solution.",
       href: "/products/attendance-payroll",
@@ -1376,7 +1376,8 @@ export type FaqItem = {
 };
 
 const homeFaqLibrary: FaqItem[] = [
-  { q: "What is Petrozz?", topic: "About Petrozz", a: "Petrozz is a petrol pump management platform designed to help fuel station owners organise sales, DSR, inventory, accounting, employees, payments, customers and business reports." },
+  { q: "What is Fintoz?", topic: "About Fintoz", a: "Fintoz builds business software for Indian businesses. Our products are Petrozz, petrol pump management for fuel station owners, and Amigozz, a standalone attendance & payroll product for any business." },
+  { q: "What is Petrozz?", topic: "About Petrozz", a: "Petrozz, powered by Fintoz, is a petrol pump management platform designed to help fuel station owners organise sales, DSR, inventory, accounting, employees, payments, customers and business reports." },
   { q: "Which petrol pump brands can use Petrozz?", topic: "Supported brands", a: "Petrozz is designed for IndianOil, BPCL, HPCL, Nayara Energy, Jio-bp, Shell and independent petrol pumps. Brand references do not imply affiliation or access to proprietary oil-company systems." },
   { q: "Does Petrozz support daily sales reports?", topic: "Daily sales reports", a: "The platform is designed to organise DSR information, including configured nozzle readings, fuel sales, payment records and shift summaries." },
   { q: "Can I manage multiple fuel tanks and nozzles?", topic: "Tanks & nozzles", a: "Configured tank and nozzle records can be used to organise readings, stock and sales information." },
@@ -1411,7 +1412,7 @@ export const featureFaqs = [
   { q: "Can I manage multiple fuel tanks?", a: "Configured tanks can have separate inventory records, dip readings, stock calculations and reconciliation." },
   { q: "Can Petrozz calculate daily profit and loss?", a: "Daily summaries use recorded sales, purchase costs, margins and expenses; accuracy depends on complete and correctly configured records." },
   { q: "Can I manage credit customers?", a: "Customer accounts can organise credit sales, outstanding balances, collections, due dates and transaction histories." },
-  { q: "Can Petrozz manage employee attendance and payroll?", a: "Attendance & Payroll capabilities are designed to organise employee records, attendance, shifts, salary calculations and payroll summaries." },
+  { q: "Can Amigozz manage employee attendance and payroll?", a: "Attendance & Payroll capabilities are designed to organise employee records, attendance, shifts, salary calculations and payroll summaries." },
   { q: "Can I monitor multiple petrol pump outlets?", a: "Multi-outlet management is designed to provide location-wise operational and financial information in a centralised view." },
 ];
 
@@ -1510,7 +1511,7 @@ export const why = [
   { title: "Multi-Branch Ready", text: "Manage one location or multiple business outlets." },
   { title: "Role-Based Access", text: "Give every employee the right permissions." },
   { title: "Reliable Reporting", text: "Make informed decisions using clear business data." },
-  { title: "Support When Needed", text: "Get help through the Petrozz support system." },
+  { title: "Support When Needed", text: "Get help through the Fintoz support system." },
 ];
 
 export const helpArticles = [

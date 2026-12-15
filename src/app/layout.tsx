@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     template: `%s | ${brand.name}`,
   },
   description:
-    "Petrozz is one brand with two products: petrol pump management, and standalone attendance & payroll for any business.",
+    "Fintoz builds business software with two products: Petrozz for petrol pump management, and Amigozz Attendance & Payroll for any business.",
   icons: {
     icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
   },

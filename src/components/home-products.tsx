@@ -31,9 +31,14 @@ export function HomeProducts() {
                 </div>
               </div>
               <div className="flex flex-1 flex-col p-6 sm:p-8">
-                <div className="mb-5 inline-flex text-primary">
-                  <Icon aria-hidden="true" className="size-6" />
-                </div>
+                {card.product === "pump" ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src="/petrozz-powered-by.svg" alt="Petrozz, powered by Fintoz" className="mb-5 h-11 w-auto self-start" />
+                ) : (
+                  <div className="mb-5 inline-flex text-primary">
+                    <Icon aria-hidden="true" className="size-6" />
+                  </div>
+                )}
                 <p className="text-xs font-semibold tracking-[0.12em] text-muted-foreground uppercase">
                   {card.label}
                 </p>

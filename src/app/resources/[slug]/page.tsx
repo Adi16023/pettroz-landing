@@ -126,7 +126,7 @@ export default async function ResourcesArticlePage({ params }: PageProps<"/resou
               </ul>
             ) : null}
             <div className="mt-4 flex flex-wrap items-center gap-3 text-sm text-white/80">
-              <span className="font-semibold text-white">Petrozz</span>
+              <span className="font-semibold text-white">Fintoz</span>
               {publishedLabel ? (
                 <>
                   <span aria-hidden="true" className="text-white/40">
@@ -150,9 +150,9 @@ export default async function ResourcesArticlePage({ params }: PageProps<"/resou
           ) : (
             <article className="w-full space-y-4 text-left text-sm leading-relaxed text-muted-foreground">
               <p>
-                Petrozz is built so this kind of work lives in the product instead of a side register.
+                Fintoz is built so this kind of work lives in the product instead of a side register.
                 Fuel stations use Petrol Pump Management for the operational day. Any business can use
-                Attendance & Payroll on its own.
+                Amigozz Attendance & Payroll on its own.
               </p>
               <p>
                 Start with the module that matches this topic, keep role-based access tight, and export

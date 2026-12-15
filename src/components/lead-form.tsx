@@ -74,7 +74,7 @@ export function LeadForm({ kind }: { kind: Kind }) {
               "Business / Company Name",
               "Mobile Number",
               "Email Address",
-              "Interested Product: Petrol Pump Management, Attendance & Payroll, Both Products, or Other Enquiries",
+              "Interested Product: Petrol Pump Management, Amigozz Attendance & Payroll, Both Products, or Other Enquiries",
               "Your Message",
             ].map((item) => (
               <li key={item} className="flex gap-2 text-xs leading-5 text-muted-foreground">

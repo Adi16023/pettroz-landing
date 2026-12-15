@@ -178,12 +178,16 @@ function ProductPreview({ product, animated, previewScreen }: { product: "pump" 
 
   return (
     <figure className="dashboard-shadow overflow-hidden rounded-2xl border border-navy/10 bg-[#1a1c29]" data-preview-product={product} data-preview-step={step} data-preview-screen={activeScreen}>
-      <div ref={frame} className="relative aspect-[1600/1050] overflow-hidden" role="img" aria-label={`Petroz ${pump ? "petrol pump" : "attendance"} app walkthrough. ${activeScreen}: ${scene.label}. Simulated actions with demo data.`}>
+      <div ref={frame} className="relative aspect-[1600/1050] overflow-hidden" role="img" aria-label={`${pump ? "Petrozz petrol pump" : "Amigozz attendance"} app walkthrough. ${activeScreen}: ${scene.label}. Simulated actions with demo data.`}>
         <div aria-hidden="true" className="petroz-product-ui absolute top-0 left-0 flex h-[1050px] w-[1600px] origin-top-left overflow-hidden bg-[#1a1c29]" style={{ transform: `scale(${scale ?? 0})`, visibility: scale === null ? "hidden" : "visible" }}>
           <aside className="flex h-full w-60 shrink-0 flex-col overflow-hidden text-[#f3f3f3]">
             <div className="flex h-16 shrink-0 items-center gap-1 px-3">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/pettroz-fw.svg" alt="" className="h-7 w-auto max-w-[9.5rem]" />
+              {pump ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src="/petrozz-white.svg" alt="" className="h-9 w-auto max-w-[9.5rem]" />
+              ) : (
+                <span className="text-xl font-semibold tracking-tight text-white">Amigozz</span>
+              )}
               <PanelLeftClose className="ml-auto size-4 text-white/70" />
             </div>
             <div className="flex-1 space-y-3 overflow-hidden px-3 py-3">

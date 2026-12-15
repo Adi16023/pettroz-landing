@@ -11,27 +11,27 @@ import { brand, products } from "@/lib/content";
 const socialLinks = [
   {
     href: "https://www.linkedin.com/company/petrozz",
-    label: "Petrozz on LinkedIn",
+    label: "Fintoz on LinkedIn",
     Icon: LinkedInIcon,
   },
   {
     href: "https://www.instagram.com/petrozz.app/",
-    label: "Petrozz on Instagram",
+    label: "Fintoz on Instagram",
     Icon: InstagramIcon,
   },
   {
     href: "https://www.facebook.com/profile.php?id=61595052526662",
-    label: "Petrozz on Facebook",
+    label: "Fintoz on Facebook",
     Icon: FacebookIcon,
   },
   {
     href: "https://www.youtube.com/channel/UCdwXWwb7T318z3E4iIwyrfg",
-    label: "Petrozz on YouTube",
+    label: "Fintoz on YouTube",
     Icon: YouTubeIcon,
   },
   {
     href: "https://x.com/petrozzhq",
-    label: "Petrozz on X",
+    label: "Fintoz on X",
     Icon: XIcon,
   },
 ];
@@ -41,7 +41,7 @@ const cols = [
     title: "Product",
     links: [
       { href: products.pump.href, label: "Petrol Pump Management" },
-      { href: products.attendance.href, label: "Attendance & Payroll" },
+      { href: products.attendance.href, label: "Amigozz Attendance & Payroll" },
       { href: "/features", label: "Integrations" },
       { href: "/pricing", label: "Pricing" },
     ],
@@ -149,7 +149,7 @@ export function SiteFooter() {
         ))}
       </div>
       <div className="site-container flex flex-col gap-4 border-t border-white/10 py-6 text-xs text-white/50 sm:flex-row sm:items-center sm:justify-between">
-        <p>© {new Date().getFullYear()} Petrozz. All rights reserved.</p>
+        <p>© {new Date().getFullYear()} Fintoz. All rights reserved.</p>
         <nav aria-label="Legal" className="flex flex-wrap items-center gap-x-0 gap-y-2">
           {legalLinks.map((link, index) => (
             <span key={link.href} className="inline-flex items-center">

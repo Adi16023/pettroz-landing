@@ -10,8 +10,8 @@ export default function TermsPage() {
       <H1>Terms of Service</H1>
       <div className="mt-6 space-y-4 text-sm leading-relaxed text-muted-foreground">
         <p>
-          Petrozz provides two independently subscribed products: Petrol Pump Management and
-          Attendance & Payroll. Access, entitlements, and user permissions are managed per product.
+          Fintoz provides two independently subscribed products: Petrozz Petrol Pump Management and
+          Amigozz Attendance & Payroll. Access, entitlements, and user permissions are managed per product.
         </p>
         <p>
           An Acceptable Use Policy applies: do not misuse workspaces, attempt unauthorized access,

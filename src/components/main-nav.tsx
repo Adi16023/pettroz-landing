@@ -61,7 +61,7 @@ const productLinks = [
   },
   {
     href: products.attendance.href,
-    label: "Attendance & Payroll",
+    label: "Amigozz Attendance & Payroll",
     text: products.attendance.short,
     Icon: Users,
   },
@@ -100,7 +100,7 @@ const featureMegaGroups = [
     })),
   },
   {
-    title: "Attendance & Payroll",
+    title: "Amigozz Attendance & Payroll",
     href: "/features",
     Icon: Users,
     columns: featureThemes.attendance.map((theme) => ({
@@ -300,7 +300,7 @@ function MegaPanel({
                   aria-hidden
                   className="size-6 shrink-0 text-primary"
                 />
-                Attendance & Payroll
+                Amigozz Attendance & Payroll
               </Link>
             </div>
             <div className="grid gap-5 p-5 sm:grid-cols-2">

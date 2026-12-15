@@ -13,6 +13,8 @@ export default function PumpProductPage() {
     <>
       <Section className="grid items-center gap-10 pt-16 lg:grid-cols-2 lg:gap-16">
         <div>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/petrozz-powered-by.svg" alt="Petrozz, powered by Fintoz" className="mb-6 h-14 w-auto" />
         <Kicker>{products.pump.heroKicker}</Kicker>
         <H1>{products.pump.hero}</H1>
         <Lead>{products.pump.description} Spend less time maintaining registers and more time growing your business.</Lead>
@@ -58,7 +60,7 @@ export default function PumpProductPage() {
           <div>
             <Users aria-hidden="true" className="mb-6 size-9 text-[#35604b]" strokeWidth={1.5} />
             <h2 className="section-title max-w-xl">Your team belongs<br />in the same system.</h2>
-            <p className="mt-5 max-w-lg text-sm leading-7 text-muted-foreground">Attendance & Payroll is included with eligible Petrol Pump Management plans. Manage the people running your station without a separate set of registers.</p>
+            <p className="mt-5 max-w-lg text-sm leading-7 text-muted-foreground">Amigozz Attendance & Payroll is included with eligible Petrol Pump Management plans. Manage the people running your station without a separate set of registers.</p>
             <p className="mt-4 max-w-lg text-xs leading-6 text-muted-foreground">Included modules and entitlements are confirmed with our team before you subscribe.</p>
             <Link href="/features/pump-attendance-payroll" className="mt-6 inline-flex min-h-11 items-center gap-3 text-sm font-semibold text-navy hover:text-primary">Explore included workforce tools<ArrowUpRight aria-hidden="true" className="size-4" /></Link>
           </div>

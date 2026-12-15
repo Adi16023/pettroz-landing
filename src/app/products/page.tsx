@@ -12,7 +12,7 @@ export default function ProductsPage() {
       <H1>Two Products. Practical Tools for Everyday Operations.</H1>
       <Lead>
         Choose complete petrol pump management for sales, inventory, finances, staff, and station
-        operations—or standalone Attendance & Payroll for businesses managing a workforce.
+        operations—or standalone Amigozz Attendance & Payroll for businesses managing a workforce.
       </Lead>
       <div className="mt-10 grid gap-8 lg:grid-cols-2">
         {[products.pump, products.attendance].map((p, i) => (
@@ -45,10 +45,10 @@ export default function ProductsPage() {
         <div className="mt-4 grid gap-4 md:grid-cols-2 text-sm">
           <p>
             <strong>Petrol pump dealers</strong> start with Petrol Pump Management. Eligible
-            subscriptions include Attendance & Payroll for station staff.
+            subscriptions include Amigozz Attendance & Payroll for station staff.
           </p>
           <p>
-            <strong>Any business with people</strong> can buy Attendance & Payroll on its own —
+            <strong>Any business with people</strong> can buy Amigozz Attendance & Payroll on its own —
             offices, retail, factories, restaurants, warehouses, and field teams. No pump product
             required.
           </p>

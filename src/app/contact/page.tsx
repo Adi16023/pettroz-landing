@@ -16,12 +16,12 @@ export default function ContactPage() {
           <div>
             <H1>Let’s find the right fit for your business.</H1>
             <Lead className="mt-4">
-              Explore Petrozz products, compare options, or get ready for a personalised demo.
+              Explore Fintoz products, compare options, or get ready for a personalised demo.
             </Lead>
 
             <div className="mt-9 space-y-3">
               {[
-                { href: "/products", title: "Compare products", text: "See what each Petrozz product helps you manage.", Icon: Layers3 },
+                { href: "/products", title: "Compare products", text: "See what each Fintoz product helps you manage.", Icon: Layers3 },
                 { href: "/pricing", title: "Explore pricing", text: "Review plan options and what to consider.", Icon: BadgeHelp },
                 { href: "/book-demo", title: "See a product demo", text: "Learn what a walkthrough can cover.", Icon: Presentation },
               ].map(({ href, title, text, Icon }) => (
@@ -53,8 +53,8 @@ export default function ContactPage() {
           <div className="mt-4 max-w-4xl border-t border-navy/10">
             {[
               {
-                q: "Can I ask about both Petrozz products?",
-                a: "Yes. Petrozz offers Petrol Pump Management and standalone Attendance & Payroll. You can compare both on the Products page.",
+                q: "Can I ask about both Fintoz products?",
+                a: "Yes. Fintoz offers Petrozz Petrol Pump Management and standalone Amigozz Attendance & Payroll. You can compare both on the Products page.",
               },
               {
                 q: "Can I submit an enquiry through this page?",

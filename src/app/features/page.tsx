@@ -151,7 +151,7 @@ export default function FeaturesPage() {
           {(
             [
               { id: "pump" as const, label: "Petrol Pump Management" },
-              { id: "attendance" as const, label: "Attendance & Payroll" },
+              { id: "attendance" as const, label: "Amigozz Attendance & Payroll" },
             ] as const
           ).map((item) => (
             <button

@@ -37,7 +37,7 @@ export default function HomePage() {
             <h1 className="max-w-3xl text-[clamp(2.6rem,4.4vw,5.5rem)] leading-[1.08] font-semibold tracking-[-0.05em] text-navy">
               Run your business.<br /><span className="text-primary">Not the paperwork.</span>
             </h1>
-            <p className="mt-7 max-w-lg text-base leading-[1.85] text-muted-foreground">Manage your petrol pump’s sales, stock and accounts, or your team’s attendance and payroll. Choose the Petrozz product that fits your business.</p>
+            <p className="mt-7 max-w-lg text-base leading-[1.85] text-muted-foreground">Manage your petrol pump’s sales, stock and accounts, or your team’s attendance and payroll. Choose the Fintoz product that fits your business.</p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <ButtonLink href="/book-demo">Book a free demo <ArrowUpRight className="size-4" /></ButtonLink>
               <ButtonLink href="/products" variant="ghost">Find your product <ArrowRight className="size-4" /></ButtonLink>
@@ -57,7 +57,7 @@ export default function HomePage() {
             <h2 className="section-title mt-3">Everything your petrol pump needs. All in one place.</h2>
             <p className="mt-5 max-w-lg text-sm leading-7 text-muted-foreground">
               Fuel sales, nozzle readings, stock reconciliation, cash collections, credit customers,
-              employee shifts and financial records all need attention. Petrozz brings these
+              employee shifts and financial records all need attention. Fintoz brings these
               activities together to help simplify daily work and improve business visibility.
             </p>
             <ul className="mt-6 grid gap-3 sm:grid-cols-2">
@@ -68,7 +68,7 @@ export default function HomePage() {
                 </li>
               ))}
             </ul>
-            <ButtonLink href="/solutions" variant="navy" className="mt-7">Discover Petrozz solutions</ButtonLink>
+            <ButtonLink href="/solutions" variant="navy" className="mt-7">Discover Fintoz solutions</ButtonLink>
           </div>
           <div className="rounded-3xl bg-[#f4f3ef] p-6 sm:p-9">
             <p className="text-sm font-semibold text-navy">More control. Less manual work.</p>
@@ -97,7 +97,7 @@ export default function HomePage() {
         <h2 className="section-title">Choose your software</h2>
         <div className="mt-10 border-t border-navy/15 sm:mt-14">
           {([
-            { product: products.attendance, title: "Attendance & Payroll", description: "Your people, their time and their pay. For any business with a team.", color: "bg-[#e6ede3] text-[#35604b]", features: attendanceFeatures, Icon: Users, includesAttendance: false },
+            { product: products.attendance, title: "Amigozz Attendance & Payroll", description: "Your people, their time and their pay. For any business with a team.", color: "bg-[#e6ede3] text-[#35604b]", features: attendanceFeatures, Icon: Users, includesAttendance: false },
             { product: products.pump, title: "Petrol Pump Management", description: "Your team and your entire station, managed together.", color: "bg-[#f6e5dc] text-[#a6412b]", features: pumpFeatures, Icon: Fuel, includesAttendance: true },
           ]).map(({ product, title, description, color, features, Icon, includesAttendance }) => (
             <article key={product.slug} className="grid gap-10 border-b border-navy/15 py-10 sm:py-14 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.6fr)] lg:gap-[6vw]">
@@ -109,7 +109,7 @@ export default function HomePage() {
                 <p className="mt-4 max-w-sm text-sm leading-7 text-muted-foreground">{description}</p>
                 {includesAttendance ? (
                   <div className="mt-6 border-l-2 border-[#a6412b]/40 pl-4">
-                    <p className="text-sm font-semibold text-navy">Attendance & Payroll included, plus station operations.</p>
+                    <p className="text-sm font-semibold text-navy">Amigozz Attendance & Payroll included, plus station operations.</p>
                     <p className="mt-2 text-xs leading-6 text-muted-foreground">On eligible plans. Our team will confirm the included modules.</p>
                   </div>
                 ) : <p className="mt-4 text-sm text-muted-foreground">No petrol pump software required.</p>}

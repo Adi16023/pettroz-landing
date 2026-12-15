@@ -120,7 +120,7 @@ export function PillNav({
                 <div className="mx-3 my-3 border-t border-white/15" />
                 <div className="px-1">
                   <Link href="/products/petrol-pump-management" onClick={navigate} className="flex min-h-11 items-center rounded-2xl px-3 text-xs text-white/75 hover:bg-white/10">Petrol Pump Management</Link>
-                  <Link href="/products/attendance-payroll" onClick={navigate} className="flex min-h-11 items-center rounded-2xl px-3 text-xs text-white/75 hover:bg-white/10">Attendance & Payroll</Link>
+                  <Link href="/products/attendance-payroll" onClick={navigate} className="flex min-h-11 items-center rounded-2xl px-3 text-xs text-white/75 hover:bg-white/10">Amigozz Attendance & Payroll</Link>
                   <Link href="/contact" onClick={navigate} className="flex min-h-11 items-center rounded-2xl px-3 text-xs text-white/75 hover:bg-white/10">Contact</Link>
                   <Link href="/login" onClick={navigate} className="flex min-h-11 items-center rounded-2xl px-3 text-xs text-white/75 hover:bg-white/10">Log in</Link>
                   <Link href="/book-demo" onClick={navigate} className="mt-2 flex min-h-12 items-center justify-center rounded-full bg-primary px-4 text-sm font-semibold text-white transition-colors hover:bg-primary/90">Book a free demo</Link>

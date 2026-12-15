@@ -9,8 +9,8 @@ export default function LoginPage() {
   return (
     <Section className="max-w-lg pt-20">
       <Kicker>Login</Kicker>
-      <H1>Welcome Back to Petrozz.</H1>
-      <Lead>Sign in to access your Petrozz workspace.</Lead>
+      <H1>Welcome Back to Fintoz.</H1>
+      <Lead>Sign in to access your Fintoz workspace.</Lead>
       <form
         className="mt-8 space-y-4"
         onSubmit={(e) => {
@@ -44,7 +44,7 @@ export default function LoginPage() {
       </form>
       <p className="mt-6 text-sm text-muted-foreground">
         After authentication, Petrol Pump Management subscribers open the pump workspace.
-        Attendance & Payroll subscribers open the workforce workspace. Businesses on both can
+        Amigozz Attendance & Payroll subscribers open the workforce workspace. Businesses on both can
         switch. Employee self-service users see only permitted employee features.
       </p>
     </Section>

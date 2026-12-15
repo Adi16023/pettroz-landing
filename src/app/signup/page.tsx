@@ -12,14 +12,14 @@ export default function SignupPage() {
   return (
     <Section className="max-w-xl pt-20">
       <Kicker>Get Started</Kicker>
-      <H1>Get Started with Petrozz.</H1>
+      <H1>Get Started with Fintoz.</H1>
       <Lead>
         Step {step + 1} of 5 — {steps[step]}. We do not promise a free trial until the business
         decides whether trials are available.
       </Lead>
       {step === 0 ? (
         <div className="mt-8 space-y-3">
-          {["Petrol Pump Management", "Attendance & Payroll", "Both Products"].map((p) => (
+          {["Petrol Pump Management", "Amigozz Attendance & Payroll", "Both Products"].map((p) => (
             <button
               key={p}
               type="button"
