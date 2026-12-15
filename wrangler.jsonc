@@ -8,8 +8,8 @@
 		"global_fetch_strictly_public"
 	],
 	"routes": [
-		{ "pattern": "petrozz.com", "custom_domain": true },
-		{ "pattern": "www.petrozz.com", "custom_domain": true }
+		{ "pattern": "fintoz.co", "custom_domain": true },
+		{ "pattern": "www.fintoz.co", "custom_domain": true }
 	],
 	"assets": {
 		"directory": ".open-next/assets",

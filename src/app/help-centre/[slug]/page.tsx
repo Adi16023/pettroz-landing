@@ -7,7 +7,7 @@ import { BlogThumbnail } from "@/components/blog-thumbnail";
 import { Section } from "@/components/ui";
 import { blogCardDescription, fetchBlogPost, fetchBlogPosts } from "@/lib/blog";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://petrozz.com";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://fintoz.co";
 
 export const revalidate = 60;
 

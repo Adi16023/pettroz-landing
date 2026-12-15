@@ -99,7 +99,7 @@ export function SiteFooter() {
       <div className="site-container grid grid-cols-2 gap-x-6 gap-y-10 py-14 md:grid-cols-3 lg:grid-cols-6 lg:gap-8 lg:py-20">
         <div className="col-span-2 md:col-span-3 lg:col-span-2">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/pettroz-fw.svg" alt="Petrozz" className="h-8 w-auto" />
+          <img src="/pettroz-fw.svg" alt="Fintoz" className="h-8 w-auto" />
           <p className="mt-5 max-w-xs text-sm leading-6 text-white/65">
             Smarter business management for petrol pumps and workforces.
             <br />
