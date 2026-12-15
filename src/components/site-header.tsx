@@ -70,7 +70,7 @@ export function SiteHeader() {
               aria-label="Petrozz home"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/pettroz-wh.svg" alt="Fintoz" className="h-8 w-auto" />
+              <img src="/pettroz-bl.svg" alt="Fintoz" className="h-8 w-auto" />
             </Link>
 
             <DesktopNav activeHref={activeHref} />
