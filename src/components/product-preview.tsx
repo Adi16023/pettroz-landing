@@ -11,8 +11,45 @@ export function PumpPreview({ animated = false, screen }: { animated?: boolean; 
   return <ProductPreview product="pump" animated={animated} previewScreen={screen} />;
 }
 
+const amigozzShots: { key: string; screen: DemoScreen | "Overview"; label: string }[] = [
+  { key: "overview", screen: "Overview", label: "Overview" },
+  { key: "attendance", screen: "Attendance", label: "Attendance" },
+  { key: "shifts", screen: "Shifts & Rosters", label: "Shifts & Rosters" },
+  { key: "leave", screen: "Leave", label: "Leave" },
+  { key: "payroll", screen: "Payroll", label: "Payroll" },
+];
+
+/** Amigozz screens are captures of the real app (demo data), so the landing page shows exactly what customers get. */
 export function AttendancePreview({ animated = false, screen }: { animated?: boolean; screen?: DemoScreen }) {
-  return <ProductPreview product="attendance" animated={animated} previewScreen={screen} />;
+  const fixed = screen ? Math.max(0, amigozzShots.findIndex((shot) => shot.screen === screen)) : 0;
+  const [cycle, setCycle] = useState(0);
+  const cycling = animated && !screen;
+  useEffect(() => {
+    if (!cycling || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = window.setInterval(() => setCycle((value) => (value + 1) % amigozzShots.length), 3400);
+    return () => window.clearInterval(timer);
+  }, [cycling]);
+  const active = cycling ? cycle : fixed;
+  return (
+    <figure className="dashboard-shadow overflow-hidden rounded-2xl border border-navy/10 bg-[#0d1021]" data-preview-product="attendance" data-preview-screen={amigozzShots[active]!.label}>
+      <div className="relative aspect-[1600/1000] overflow-hidden" role="img" aria-label={`Amigozz attendance app: ${amigozzShots[active]!.label}. Demo data.`}>
+        {amigozzShots.map((shot, index) => (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            key={shot.key}
+            src={`/amigozz-screens/${shot.key}.webp`}
+            alt=""
+            width={2000}
+            height={1250}
+            loading={index === active ? "eager" : "lazy"}
+            decoding="async"
+            className="absolute inset-0 h-full w-full object-cover transition-opacity duration-700"
+            style={{ opacity: index === active ? 1 : 0 }}
+          />
+        ))}
+      </div>
+    </figure>
+  );
 }
 
 type PreviewStep = { target: string | null; label: string; duration: number; click?: boolean; screen?: DemoScreen; actionComplete?: boolean };
