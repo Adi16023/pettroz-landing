@@ -5,6 +5,11 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { HeaderLinks, MobileNav, headerNavItems } from "@/components/main-nav";
 
+export const LOGIN_URLS = {
+  petrozz: "https://petrozz.fintoz.co/login",
+  amigozz: "https://amigozz.fintoz.co/login",
+} as const;
+
 /** Site-wide header: transparent over the page, solid once you scroll. On the home page the
  *  hero sits underneath it; on every other page a spacer keeps content clear of it. */
 export function FintozHeader() {
@@ -35,7 +40,15 @@ export function FintozHeader() {
         </Link>
         <HeaderLinks activeHref={activeHref} />
         <div className="fz-right">
-          <Link className="fz-login" href="/login">Log in</Link>
+          <div className="fz-login-wrap">
+            <Link className="fz-login" href="/login" aria-haspopup="menu">Log in</Link>
+            <div className="fz-login-menu" role="menu" aria-label="Choose your app">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <a role="menuitem" className="theme-petrozz" href={LOGIN_URLS.petrozz}><img src="/petrozz-mark.svg" alt="" /><span><b>Petrozz</b><small>Petrol pump management</small></span></a>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <a role="menuitem" className="theme-amigozz" href={LOGIN_URLS.amigozz}><img src="/amigozz-mark.svg" alt="" /><span><b>Amigozz</b><small>Attendance &amp; payroll</small></span></a>
+            </div>
+          </div>
           <Link className="fz-join" href="/book-demo">Book a demo</Link>
           <div className="fz-mob"><MobileNav activeHref={activeHref} /></div>
         </div>

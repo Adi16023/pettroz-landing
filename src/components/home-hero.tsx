@@ -121,11 +121,11 @@ export function HomeHero() {
       </div>
 
       <div className="fz-row">
-        <Link className="fz-btn" id="fz-pet" href="/products/petrol-pump-management">
+        <Link className="fz-btn" id="fz-pet" href="/products/petrozz">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/petrozz-mark.svg" alt="" />Explore Petrozz <Arrow />
         </Link>
-        <Link className="fz-btn" id="fz-ami" href="/products/attendance-payroll">
+        <Link className="fz-btn" id="fz-ami" href="/products/amigozz">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/amigozz-mark.svg" alt="" />Explore Amigozz <Arrow />
         </Link>

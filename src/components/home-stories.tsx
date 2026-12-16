@@ -124,7 +124,7 @@ export function HomeStories() {
     function fit() {
       el!.querySelectorAll<HTMLElement>(".fz-crop").forEach((c) => {
         const fig = c.firstElementChild as HTMLElement | null;
-        if (fig) fig.style.transform = `scale(${Math.max(c.clientWidth / 1200, c.clientHeight / 1000)})`;
+        if (fig) fig.style.transform = `scale(${Math.max(c.clientWidth / (mobile() ? 800 : 1200), c.clientHeight / (mobile() ? 640 : 1000))})`;
       });
     }
 
@@ -147,7 +147,7 @@ export function HomeStories() {
       opens.forEach((o) => {
         const r = o.getBoundingClientRect(), span = r.height - H;
         const raw = span > 0 ? clamp(-r.top / span / 0.62) : 1;
-        const e = RM || small ? 1 : 1 - Math.pow(1 - clamp((raw - 0.08) / 0.92), 3);
+        const e = RM ? 1 : 1 - Math.pow(1 - clamp((raw - 0.08) / 0.92), 3);
         const p = o.querySelector<HTMLElement>(".fz-panel")!, sh = o.querySelector<HTMLElement>(".fz-sh")!;
         p.style.setProperty("--ty", `${((1 - e) * H * 0.85).toFixed(1)}px`);
         p.style.setProperty("--ps", (0.78 + 0.22 * e).toFixed(4));
@@ -166,7 +166,6 @@ export function HomeStories() {
         spans.forEach((s, i) => s.classList.toggle("lit", RM || i < n));
       });
       stacks.forEach(({ s, stage, cards }) => {
-        if (small) { cards.forEach((c) => { c.style.transform = ""; c.style.filter = ""; }); return; }
         /* the stage is pinned for the whole stack; d = how far we have scrolled while pinned (Krepling-style) */
         const stageH = stage.offsetHeight;
         const d = (H - stageH) / 2 - s.getBoundingClientRect().top;
@@ -176,7 +175,7 @@ export function HomeStories() {
           const enter = i === 0 ? 1 : ease(clamp((d - (i - 1) * step) / (step * 0.9)));
           const prog = i < cards.length - 1 ? ease(clamp((d - i * step) / (step * 0.9))) : 0;
           const ty = (1 - enter) * (H - (H - stageH) / 2 + 80);
-          const sc = (1 + 0.12 * (1 - enter)) * (1 - 0.04 * prog);
+          const sc = (1 + (small ? 0.05 : 0.12) * (1 - enter)) * (1 - 0.04 * prog);
           c.style.transform = `translateY(${ty.toFixed(1)}px) perspective(1500px) rotateX(${(-16 * (1 - enter)).toFixed(2)}deg) scale(${sc.toFixed(4)})`;
           c.style.filter = prog > 0 ? `brightness(${(1 - 0.14 * prog).toFixed(3)})` : "";
         });
@@ -221,7 +220,7 @@ export function HomeStories() {
           { icon: icon("gas-pump"), title: "Sales to daily closing", text: "Bill every sale and close each shift with a clear daily report.", visual: <Crop><PumpPreview screen="Sales" /></Crop> },
           { icon: icon("oil-storage-tank"), title: "Stock, from delivery to sale", text: "Track purchases, tank levels and dip readings, and spot variation early.", visual: <Crop><PumpPreview screen="Dip" /></Crop> },
           { icon: icon("wallet"), title: "Customers, credit & loyalty", text: "Manage credit and collections, and reward repeat customers.", visual: <Crop><PumpPreview screen="Credit customers" /></Crop> },
-          { icon: icon("combo-chart"), title: "A clear view of your business", text: "See profit, expenses and reports across every outlet.", visual: <Crop><PumpPreview screen="DSR" /></Crop>, more: { href: "/products/petrol-pump-management", label: "Explore Petrozz" } },
+          { icon: icon("combo-chart"), title: "A clear view of your business", text: "See profit, expenses and reports across every outlet.", visual: <Crop><PumpPreview screen="DSR" /></Crop>, more: { href: "/products/petrozz", label: "Explore Petrozz" } },
         ]}
       />
 
@@ -238,7 +237,7 @@ export function HomeStories() {
           { icon: icon("location"), title: "Know who’s at work", text: "Check-ins with GPS, geofencing and selfie or face verification.", visual: <Crop><AttendancePreview screen="Attendance" /></Crop> },
           { icon: icon("calendar"), title: "Keep every shift covered", text: "Plan rosters, leave and overtime in one place.", visual: <Crop><AttendancePreview screen="Shifts & Rosters" /></Crop> },
           { icon: icon("money-bag"), title: "Turn hours into accurate pay", text: "Salaries and payslips, calculated from attendance.", visual: <Crop><AttendancePreview screen="Payroll" /></Crop> },
-          { icon: icon("group"), title: "Bring every branch together", text: "Review attendance and payroll across every location.", visual: <Crop><AttendancePreview /></Crop>, more: { href: "/products/attendance-payroll", label: "Explore Amigozz" } },
+          { icon: icon("group"), title: "Bring every branch together", text: "Review attendance and payroll across every location.", visual: <Crop><AttendancePreview /></Crop>, more: { href: "/products/amigozz", label: "Explore Amigozz" } },
         ]}
       />
     </div>

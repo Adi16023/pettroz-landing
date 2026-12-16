@@ -25,6 +25,7 @@ import {
   fuelStationBrands,
   petrolPumpSolutions,
   products,
+  solutions,
 } from "@/lib/content";
 import { getFeatureIcon } from "@/lib/feature-icons";
 import { scrollToIdWithRetry } from "@/lib/scroll-to-id";
@@ -372,15 +373,11 @@ function MegaPanel({
 
   if (openHref === "/solutions") {
     return (
-      <div className="grid items-stretch gap-8 lg:grid-cols-[0.9fr_1.1fr]">
-        <div className="pettroz-mega-item flex h-full flex-col" style={{ animationDelay: "40ms" }}>
-          <Link
-            href="/solutions"
-            onClick={onNavigate}
-            className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.14em] text-primary uppercase"
-          >
-            <Building2 className="size-3.5" aria-hidden="true" />
-            Petrol pump businesses
+      <div className="grid items-stretch gap-8 lg:grid-cols-[0.85fr_1.3fr_0.85fr]">
+        <div className="pettroz-mega-item theme-petrozz flex h-full flex-col" style={{ animationDelay: "40ms" }}>
+          <Link href="/products/petrozz" onClick={onNavigate} aria-label="Petrozz" className="inline-flex">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/petrozz-powered-by.svg" alt="Petrozz" className="h-9 w-auto" />
           </Link>
           <ul className="mt-4 flex flex-1 flex-col justify-between">
             {petrolPumpSolutions.map((item, index) => {
@@ -442,6 +439,31 @@ function MegaPanel({
                 </Link>
               </li>
             ))}
+          </ul>
+        </div>
+        <div className="pettroz-mega-item theme-amigozz flex h-full flex-col" style={{ animationDelay: "120ms" }}>
+          <Link href="/products/amigozz" onClick={onNavigate} aria-label="Amigozz" className="inline-flex">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/amigozz-logo.svg" alt="Amigozz" className="h-11 w-auto" />
+          </Link>
+          <ul className="mt-4 flex flex-1 flex-col justify-between">
+            {solutions.filter((x) => x.product === "attendance").map((item, index) => {
+              const Icon = businessIcons[index % businessIcons.length];
+              return (
+                <li key={item.slug} style={{ animationDelay: `${160 + index * 40}ms` }} className="pettroz-mega-item">
+                  <Link
+                    href={`/solutions/${item.slug}`}
+                    onClick={onNavigate}
+                    className="group flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium text-navy transition-all duration-200 hover:bg-navy/[0.04] hover:text-primary"
+                  >
+                    <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary transition-transform duration-300 group-hover:scale-110 group-hover:bg-primary group-hover:text-white">
+                      <Icon aria-hidden="true" className="size-3.5" strokeWidth={1.8} />
+                    </span>
+                    {item.name}
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
         </div>
       </div>
@@ -788,8 +810,8 @@ export function MobileNav({ activeHref }: { activeHref: string }) {
           aria-modal="true"
           aria-label="Site menu"
           className={cn(
-            "pettroz-mobile-drawer-panel absolute inset-y-0 right-0 flex w-full max-w-full flex-col bg-[#faf9f6] shadow-[-24px_0_48px_-20px_#1a1c2960] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
-            open ? "translate-x-0" : "translate-x-full",
+            "pettroz-mobile-drawer-panel absolute inset-y-0 right-0 flex w-full max-w-full flex-col bg-[#faf9f6] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
+            open ? "translate-x-0 shadow-[-24px_0_48px_-20px_#1a1c2960]" : "translate-x-full",
           )}
         >
           <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pt-4 pb-3">
@@ -958,6 +980,19 @@ export function MobileNav({ activeHref }: { activeHref: string }) {
                                   );
                                 })}
                                 <p className="px-3 pt-2 pb-1 text-[0.65rem] font-semibold tracking-[0.14em] text-muted-foreground uppercase">
+                                  Amigozz teams
+                                </p>
+                                {solutions.filter((x) => x.product === "attendance").map((solution) => (
+                                  <Link
+                                    key={solution.slug}
+                                    href={`/solutions/${solution.slug}`}
+                                    onClick={navigate}
+                                    className="flex min-h-10 items-center gap-2.5 rounded-xl px-3 text-sm text-navy/80 hover:bg-navy/[0.04]"
+                                  >
+                                    {solution.name}
+                                  </Link>
+                                ))}
+                                <p className="px-3 pt-2 pb-1 text-[0.65rem] font-semibold tracking-[0.14em] text-muted-foreground uppercase">
                                   Fuel brands
                                 </p>
                                 <div className="grid grid-cols-2 gap-1 px-1 pb-1">
@@ -984,6 +1019,16 @@ export function MobileNav({ activeHref }: { activeHref: string }) {
           </div>
 
           <div className="border-t border-navy/10 bg-white px-4 pt-3 pb-[max(0.85rem,env(safe-area-inset-bottom))] sm:hidden">
+            <div className="mb-2 grid grid-cols-2 gap-2">
+              <a href="https://petrozz.fintoz.co/login" className="theme-petrozz flex min-h-11 items-center justify-center gap-2 rounded-full border border-navy/15 text-sm font-semibold text-navy">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/petrozz-mark.svg" alt="" className="size-5" />Petrozz login
+              </a>
+              <a href="https://amigozz.fintoz.co/login" className="theme-amigozz flex min-h-11 items-center justify-center gap-2 rounded-full border border-navy/15 text-sm font-semibold text-navy">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/amigozz-mark.svg" alt="" className="size-5" />Amigozz login
+              </a>
+            </div>
             <Link
               href="/book-demo"
               onClick={navigate}

@@ -10,7 +10,7 @@ const workflows = {
   pump: {
     title: "Sales, stock and daily closing.",
     intro: "Record fuel sales, track tank stock and reconcile collections at the end of each shift.",
-    href: "/products/petrol-pump-management",
+    href: "/products/petrozz",
     steps: [
       { title: "Record the sale", text: "Capture fuel sales and payment details." },
       { title: "Track the stock", text: "Keep tank-wise fuel movements together." },
@@ -21,7 +21,7 @@ const workflows = {
   attendance: {
     title: "Attendance through to payroll.",
     intro: "Review check-ins, approve hours and leave, then calculate salaries using your payroll settings.",
-    href: "/products/attendance-payroll",
+    href: "/products/amigozz",
     steps: [
       { title: "Capture check-ins", text: "Record attendance with configured verification." },
       { title: "Review attendance", text: "Keep shifts, leave and hours in one place." },

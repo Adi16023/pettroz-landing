@@ -216,12 +216,21 @@ body.fz-dark{background-color:#0d1021!important}
 
 body:has(.fz) .fz-faq{min-height:100svh;display:flex;flex-direction:column;justify-content:center}
 @media(max-width:900px){
-  .fz-say{height:auto;padding:70px 0}.fz-say-in{position:relative;height:auto}
-  .fz-open{height:auto}.fz-open-in{position:relative;height:auto;padding:90px 0 20px;overflow:visible}.fz-open .fz-panel{flex:none;height:420px;transform:none!important;opacity:1!important}.fz-open .fz-sh{transform:none!important}
-  .fz-stack{--ch:auto;--off:0px;padding-bottom:0;height:auto}.fz-stage{position:static;height:auto}.fz-sc{height:auto;left:auto;right:auto}.fz-vis{height:auto;aspect-ratio:4/3}
-  .fz-sc{grid-template-columns:1fr;position:relative;top:auto;margin-bottom:22px}
-  .fz-sh{flex-direction:column;align-items:flex-start}
-  .fz-toast.b{display:none}
+  /* same scroll-driven story as desktop: each section pins on its own */
+  .fz-say{height:200svh}
+  .fz-open{height:230svh}.fz-open-in{padding:84px 0 20px}.fz-open .fz-panel{min-height:0}
+  .fz-dev{width:250%;left:5%;top:7%;transform:translate(0,var(--py,0px))}
+  .fz-sh{flex-direction:column;align-items:flex-start;gap:12px}
+  .fz-sh .tile{width:60px;height:60px}.fz-sh h2{font-size:clamp(2.6rem,13vw,3.6rem)}
+  .fz-sh small.fz-tag,.fz-show .fz-sh small.fz-tag{font-size:1.2rem}
+  .fz-toast.b{display:none}.fz-toast.a{right:5%;top:auto;bottom:6%;font-size:13px}
+  .fz-stack{--ch:min(72svh,560px)}
+  .fz-sc{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);align-items:stretch;gap:16px;padding:20px}
+  .fz-sc img.ic{width:44px;height:44px;margin:0 0 6px}
+  .fz-sc h3{font-size:1.55rem}
+  .fz-sc p{margin-top:8px;font-size:14.5px;line-height:1.55}
+  .fz-more{margin-top:12px}
+  .fz-sc .fz-vis{height:100%;min-height:0;aspect-ratio:auto}
 }
 @media(prefers-reduced-motion:reduce){.fz-rv{opacity:1;transform:none;transition:none}.fz-words span{opacity:1}.fz-toast{animation:none;opacity:1}.fz-stack{height:auto}.fz-stage{position:static;height:auto}.fz-sc{position:relative;top:auto;margin-bottom:22px;transform:none!important;filter:none!important}}
 
@@ -243,3 +252,15 @@ body.fz-dark .fz-nav:has(.pettroz-mega-shell[data-open="true"]) .fz-brand .fz-lo
 /* Product colour themes: reuse the site's primary token with each product's logo colour. */
 .theme-petrozz{--primary:#ec2027;--ring:#ec2027}
 .theme-amigozz{--primary:#0058f0;--ring:#0058f0}
+
+/* Log in hover menu: Petrozz and Amigozz app logins */
+.fz-login-wrap{position:relative;display:flex;align-items:center;align-self:stretch}
+.fz-login-menu{position:absolute;right:0;top:100%;min-width:260px;padding:8px;margin-top:6px;border-radius:18px;background:#fff;border:1px solid #e9e8e3;box-shadow:0 24px 50px -22px #1a1c2955;opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .18s,transform .18s,visibility .18s;z-index:60}
+.fz-login-menu::before{content:"";position:absolute;left:0;right:0;top:-10px;height:10px}
+.fz-login-wrap:hover .fz-login-menu,.fz-login-wrap:focus-within .fz-login-menu{opacity:1;visibility:visible;transform:none}
+.fz-login-menu a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;color:#1a1c29;text-decoration:none}
+.fz-login-menu a:hover,.fz-login-menu a:focus-visible{background:#f4f3ef}
+.fz-login-menu img{width:38px;height:38px;border-radius:11px;flex:none;padding:7px;background:#f4f3ef;object-fit:contain}
+.fz-login-menu b{display:block;font-size:14px;font-weight:600}
+.fz-login-menu small{display:block;font-size:12px;color:#656773;margin-top:1px}
+.fz-login-menu a:hover b{color:var(--primary)}

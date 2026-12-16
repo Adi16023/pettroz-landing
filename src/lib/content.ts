@@ -15,8 +15,8 @@ export const nav = [
 
 export const products = {
   pump: {
-    slug: "petrol-pump-management",
-    href: "/products/petrol-pump-management",
+    slug: "petrozz",
+    href: "/products/petrozz",
     name: "Petrozz Petrol Pump Management",
     short: "Complete fuel station operations, accounting, inventory, and staff management.",
     title: "Run Your Petrol Pump Smarter.",
@@ -41,8 +41,8 @@ export const products = {
     ],
   },
   attendance: {
-    slug: "attendance-payroll",
-    href: "/products/attendance-payroll",
+    slug: "amigozz",
+    href: "/products/amigozz",
     name: "Amigozz Attendance & Payroll",
     short: "Advanced attendance, HR, workforce scheduling, leave, and salary management.",
     title: "Manage Your Workforce with Confidence.",
@@ -1073,7 +1073,7 @@ export const homeProductsIntro = {
       label: "Petrozz Petrol Pump Management",
       title: "Complete Control Over Your Fuel Station.",
       text: "Manage sales, inventory, accounting, cash, credit customers and daily petrol pump operations — all in one platform.",
-      href: "/products/petrol-pump-management",
+      href: "/products/petrozz",
       cta: "Explore Product",
     },
     {
@@ -1081,7 +1081,7 @@ export const homeProductsIntro = {
       label: "Amigozz Attendance & Payroll",
       title: "Manage Your Workforce with Ease.",
       text: "Simplify employee attendance, shifts, leave, working hours and payroll with one organised workforce management solution.",
-      href: "/products/attendance-payroll",
+      href: "/products/amigozz",
       cta: "Explore Product",
     },
   ],
