@@ -198,7 +198,7 @@ function ProductPreview({ product, animated, previewScreen }: { product: "pump" 
                 </div>
               )) : (
                 <div>
-                  <div className="flex items-center gap-2.5 rounded-xl bg-primary px-3 py-2 text-sm font-medium shadow-[0_8px_18px_rgba(230,52,37,0.35)]"><UserCheck className="size-4" />Attendance</div>
+                  <div className="flex items-center gap-2.5 rounded-xl bg-primary px-3 py-2 text-sm font-medium shadow-[0_8px_18px_rgba(0,148,240,0.35)]"><UserCheck className="size-4" />Attendance</div>
                   <div className="relative mt-2 ml-6 border-l border-white/30 pl-4">
                     {attendanceNav.map(({ label, Icon }) => <div key={label} data-preview-target={`nav-${label}`} data-preview-active={label === activeScreen} className={cn("relative flex h-10 items-center gap-2.5 text-[15px]", label === activeScreen ? "text-primary" : "text-[#f3f3f3]")}><span className="absolute top-1/2 -left-4 w-3 border-t border-white/30" /><Icon className="size-4" />{label}</div>)}
                   </div>

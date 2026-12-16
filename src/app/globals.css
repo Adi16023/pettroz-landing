@@ -300,6 +300,11 @@
   line-height: 1.5;
 }
 
+/* The Amigozz demo uses the Amigozz blue instead of the Petrozz red. */
+[data-preview-product="attendance"] .petroz-product-ui {
+  --primary: #0094f0;
+}
+
 .petroz-product-ui .desk-surface {
   background: var(--card);
   border-radius: 1rem;
@@ -354,7 +359,7 @@
   left: -18px;
   width: 40px;
   height: 40px;
-  border: 3px solid #e63425;
+  border: 3px solid var(--primary, #e63425);
   border-radius: 50%;
   animation: preview-click 750ms ease-out both;
   animation-delay: 850ms;
