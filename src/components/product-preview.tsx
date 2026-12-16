@@ -187,7 +187,7 @@ function ProductPreview({ product, animated, previewScreen }: { product: "pump" 
                 <img src="/petrozz-white.svg" alt="" className="h-9 w-auto max-w-[9.5rem]" />
               ) : (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src="/amigozz-white.svg" alt="" className="h-9 w-auto max-w-[9.5rem]" />
+                <img src="/amigozz-white.svg" alt="" className="h-[2.8rem] w-auto max-w-[10.5rem]" />
               )}
               <PanelLeftClose className="ml-auto size-4 text-white/70" />
             </div>
@@ -199,10 +199,7 @@ function ProductPreview({ product, animated, previewScreen }: { product: "pump" 
                 </div>
               )) : (
                 <div>
-                  <div className="flex items-center gap-2.5 rounded-xl bg-primary px-3 py-2 text-sm font-medium shadow-[0_8px_18px_rgba(0,148,240,0.35)]"><UserCheck className="size-4" />Attendance</div>
-                  <div className="relative mt-2 ml-6 border-l border-white/30 pl-4">
-                    {attendanceNav.map(({ label, Icon }) => <div key={label} data-preview-target={`nav-${label}`} data-preview-active={label === activeScreen} className={cn("relative flex h-10 items-center gap-2.5 text-[15px]", label === activeScreen ? "text-primary" : "text-[#f3f3f3]")}><span className="absolute top-1/2 -left-4 w-3 border-t border-white/30" /><Icon className="size-4" />{label}</div>)}
-                  </div>
+                  {attendanceNav.map(({ label, Icon }) => <div key={label} data-preview-target={`nav-${label}`} data-preview-active={label === activeScreen} className={cn("mt-0.5 flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium tracking-tight", label === activeScreen ? "bg-primary text-white shadow-[0_8px_18px_rgba(0,148,240,0.35)]" : "text-white/65")}><Icon className="size-4 shrink-0" />{label}</div>)}
                 </div>
               )}
             </div>

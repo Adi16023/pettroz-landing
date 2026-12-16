@@ -294,7 +294,7 @@ function MegaPanel({
                 className="inline-flex items-center justify-center gap-2.5 text-center text-lg font-bold tracking-tight text-navy transition-colors hover:text-primary"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/amigozz-logo.svg" alt="Amigozz" className="h-9 w-auto" />
+                <img src="/amigozz-logo.svg" alt="Amigozz" className="h-11 w-auto" />
               </Link>
             </div>
             <div className="grid gap-5 p-5 sm:grid-cols-2">

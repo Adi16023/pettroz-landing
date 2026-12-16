@@ -167,7 +167,7 @@ export default function FeaturesPage() {
               )}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={item.logo} alt={item.label} className="h-9 w-auto" />
+              <img src={item.logo} alt={item.label} className={item.id === "attendance" ? "h-11 w-auto" : "h-9 w-auto"} />
             </button>
           ))}
         </div>
