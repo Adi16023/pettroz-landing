@@ -89,7 +89,8 @@ function Story({
       </div>
 
       <div className="fz-wrap">
-        <div className="fz-stack">
+        <div className="fz-stack" style={{ "--m": cards.length - 1 } as React.CSSProperties}>
+          <div className="fz-stage">
           {cards.map((c, i) => (
             <article key={c.title} className="fz-sc" style={{ "--i": i } as React.CSSProperties}>
               <div>
@@ -102,6 +103,7 @@ function Story({
               {c.visual}
             </article>
           ))}
+          </div>
         </div>
       </div>
     </section>
@@ -130,7 +132,7 @@ export function HomeStories() {
       p, spans: [...p.querySelectorAll<HTMLElement>(":scope > span")], track: p.closest(".fz-say") as HTMLElement,
     }));
     const opens = [...el.querySelectorAll<HTMLElement>(".fz-open")];
-    const stacks = [...el.querySelectorAll<HTMLElement>(".fz-stack")].map((s) => [...s.querySelectorAll<HTMLElement>(".fz-sc")]);
+    const stacks = [...el.querySelectorAll<HTMLElement>(".fz-stack")].map((s) => ({ s, stage: s.querySelector<HTMLElement>(".fz-stage")!, cards: [...s.querySelectorAll<HTMLElement>(".fz-sc")] }));
     const themed = [...el.querySelectorAll<HTMLElement>("[data-theme]")];
 
     const vio = new IntersectionObserver(
@@ -163,14 +165,22 @@ export function HomeStories() {
         const n = prog * spans.length;
         spans.forEach((s, i) => s.classList.toggle("lit", RM || i < n));
       });
-      stacks.forEach((cards) => cards.forEach((c, i) => {
-        const nx = cards[i + 1];
-        if (!nx || small) { c.style.transform = ""; c.style.filter = ""; return; }
-        const h = c.offsetHeight, stick = (H - h) / 2 + i * 10;
-        const prog = clamp(1 - (nx.getBoundingClientRect().top - stick) / h);
-        c.style.transform = `scale(${(1 - 0.05 * prog).toFixed(4)})`;
-        c.style.filter = `brightness(${(1 - 0.12 * prog).toFixed(3)})`;
-      }));
+      stacks.forEach(({ s, stage, cards }) => {
+        if (small) { cards.forEach((c) => { c.style.transform = ""; c.style.filter = ""; }); return; }
+        /* the stage is pinned for the whole stack; d = how far we have scrolled while pinned (Krepling-style) */
+        const stageH = stage.offsetHeight;
+        const d = (H - stageH) / 2 - s.getBoundingClientRect().top;
+        const step = H * 0.78;
+        const ease = (x: number) => 1 - Math.pow(1 - x, 2);
+        cards.forEach((c, i) => {
+          const enter = i === 0 ? 1 : ease(clamp((d - (i - 1) * step) / (step * 0.9)));
+          const prog = i < cards.length - 1 ? ease(clamp((d - i * step) / (step * 0.9))) : 0;
+          const ty = (1 - enter) * (H - (H - stageH) / 2 + 80);
+          const sc = (1 + 0.12 * (1 - enter)) * (1 - 0.04 * prog);
+          c.style.transform = `translateY(${ty.toFixed(1)}px) perspective(1500px) rotateX(${(-16 * (1 - enter)).toFixed(2)}deg) scale(${sc.toFixed(4)})`;
+          c.style.filter = prog > 0 ? `brightness(${(1 - 0.14 * prog).toFixed(3)})` : "";
+        });
+      });
       let dark = false;
       themed.forEach((s) => {
         const r = s.getBoundingClientRect();
