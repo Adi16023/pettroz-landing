@@ -10,27 +10,27 @@ import { brand, products } from "@/lib/content";
 
 const socialLinks = [
   {
-    href: "https://www.linkedin.com/company/petrozz",
+    href: "https://www.linkedin.com/company/fintoz",
     label: "Fintoz on LinkedIn",
     Icon: LinkedInIcon,
   },
   {
-    href: "https://www.instagram.com/petrozz.app/",
+    href: "https://www.instagram.com/fintoz.app/",
     label: "Fintoz on Instagram",
     Icon: InstagramIcon,
   },
   {
-    href: "https://www.facebook.com/profile.php?id=61595052526662",
+    href: "https://www.facebook.com/people/Fintoz/61596945103795/",
     label: "Fintoz on Facebook",
     Icon: FacebookIcon,
   },
   {
-    href: "https://www.youtube.com/channel/UCdwXWwb7T318z3E4iIwyrfg",
+    href: "https://www.youtube.com/channel/UCfQdmRuC2-7-OynnxPhB-UQ",
     label: "Fintoz on YouTube",
     Icon: YouTubeIcon,
   },
   {
-    href: "https://x.com/petrozzhq",
+    href: "https://x.com/fintozapp",
     label: "Fintoz on X",
     Icon: XIcon,
   },

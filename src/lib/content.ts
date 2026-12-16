@@ -1,7 +1,7 @@
 export const brand = {
   name: "Fintoz",
   tagline: "Smarter Business. Simpler Management.",
-  supportEmail: "hello@petrozz.com",
+  supportEmail: "contact@fintoz.co",
 };
 
 export const nav = [
