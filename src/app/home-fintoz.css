@@ -155,6 +155,8 @@ body.fz-dark{background-color:#0d1021!important}
 .fz-stack{position:relative}
 .fz-stack{--ch:min(76svh,640px);padding-bottom:0}
 .fz-sc:last-child{margin-bottom:0}
+/* Petrozz: keep the last card pinned and let the Amigozz section slide over it, so there is no blank gap. */
+@media(min-width:900px){#petrozz .fz-stack::after{content:"";display:block;height:34svh}.fz-show.ami{z-index:2;background:#0d1021}}
 .fz-sc{position:sticky;top:calc((100svh - var(--ch)) / 2 + var(--i) * 10px);height:var(--ch);margin-bottom:62svh;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(18px,3vw,48px);align-items:center;padding:clamp(22px,3vw,44px);border-radius:clamp(22px,3vw,36px);background:#fff;border:1px solid #e9e8e3;box-shadow:0 40px 80px -56px #1a1c2977}
 .fz-show.dark .fz-sc{background:#161a31;border-color:#262b4a;box-shadow:0 40px 80px -50px #000}
 .fz-sc .num{font-size:13px;font-weight:600;letter-spacing:.08em;color:#f37321}
