@@ -30,6 +30,24 @@ const Arrow = () => (
 export function HomeHero() {
   const root = useRef<HTMLElement>(null);
 
+  /* On refresh the browser restores a stale scroll offset, which leaves the hero sitting a little
+     above the fold. This page is a pinned, scroll-driven story, so start a reload from the top. */
+  useEffect(() => {
+    const nav = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
+    if (nav?.type !== "reload" || window.location.hash) return;
+    const prev = history.scrollRestoration;
+    history.scrollRestoration = "manual";
+    const top = () => window.scrollTo(0, 0);
+    top();
+    const t = window.setTimeout(top, 120);
+    window.addEventListener("load", top, { once: true });
+    return () => {
+      window.clearTimeout(t);
+      window.removeEventListener("load", top);
+      history.scrollRestoration = prev;
+    };
+  }, []);
+
   useEffect(() => {
     const el = root.current;
     if (!el) return;
