@@ -16,6 +16,7 @@ import {
   Store,
   Users,
   Wallet,
+  X,
   type IconComponent,
 } from "@/lib/icons";
 import { BlogMegaPanel, BlogMobileLinks } from "@/components/blog-mega-menu";
@@ -694,32 +695,9 @@ export function MobileNav({ activeHref }: { activeHref: string }) {
   const [open, setOpen] = useState(false);
   const [section, setSection] = useState<string | null>(null);
   const [mounted, setMounted] = useState(false);
-  const [headerOffset, setHeaderOffset] = useState(64);
 
   useEffect(() => {
     setMounted(true);
-  }, []);
-
-  useEffect(() => {
-    const bar = document.getElementById("pettroz-header-bar");
-    if (!bar) return;
-    const headerBar = bar;
-
-    function measure() {
-      const next = Math.ceil(headerBar.getBoundingClientRect().bottom);
-      setHeaderOffset(next > 0 ? next : headerBar.offsetHeight);
-    }
-
-    measure();
-    const observer = new ResizeObserver(measure);
-    observer.observe(headerBar);
-    window.addEventListener("resize", measure);
-    window.addEventListener("scroll", measure, { passive: true });
-    return () => {
-      observer.disconnect();
-      window.removeEventListener("resize", measure);
-      window.removeEventListener("scroll", measure);
-    };
   }, []);
 
   useEffect(() => {
@@ -789,8 +767,7 @@ export function MobileNav({ activeHref }: { activeHref: string }) {
     mounted &&
     createPortal(
       <div
-        className={cn("fixed inset-x-0 bottom-0 z-[45] xl:hidden", !open && "pointer-events-none")}
-        style={{ top: headerOffset }}
+        className={cn("fixed inset-0 z-[120] xl:hidden", !open && "pointer-events-none")}
         aria-hidden={!open}
       >
         <button
@@ -814,6 +791,24 @@ export function MobileNav({ activeHref }: { activeHref: string }) {
             open ? "translate-x-0 shadow-[-24px_0_48px_-20px_#1a1c2960]" : "translate-x-full",
           )}
         >
+          <div className="flex h-[64px] shrink-0 items-center justify-between border-b border-navy/10 px-4">
+            <Link href="/" onClick={navigate} aria-label="Fintoz home" tabIndex={open ? 0 : -1}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/pettroz-bl.svg" alt="Fintoz" className="h-7 w-auto" />
+            </Link>
+            <button
+              type="button"
+              aria-label="Close menu"
+              tabIndex={open ? 0 : -1}
+              onClick={() => {
+                close();
+                toggle.current?.focus();
+              }}
+              className="grid size-11 place-items-center rounded-full bg-navy text-white transition-transform active:scale-95"
+            >
+              <X aria-hidden="true" className="size-5" />
+            </button>
+          </div>
           <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pt-4 pb-3">
             <p className="px-1 text-[0.68rem] font-semibold tracking-[0.16em] text-primary uppercase">
               Products
@@ -1060,20 +1055,12 @@ export function MobileNav({ activeHref }: { activeHref: string }) {
         }
         className="pettroz-pill-surface relative z-10 grid size-11 shrink-0 place-items-center rounded-full text-white focus-visible:outline-navy sm:size-[52px]"
       >
-        <span className="relative h-2.5 w-3.5 sm:h-3 sm:w-[18px]" aria-hidden="true">
-          <span
-            className={cn(
-              "absolute left-0 h-0.5 w-full rounded-full bg-current transition-[top,rotate] duration-300",
-              open ? "top-[4px] rotate-45 sm:top-[5px]" : "top-[1px] sm:top-[2px]",
-            )}
-          />
-          <span
-            className={cn(
-              "absolute left-0 h-0.5 w-full rounded-full bg-current transition-[top,rotate] duration-300",
-              open ? "top-[4px] -rotate-45 sm:top-[5px]" : "top-[8px] sm:top-[10px]",
-            )}
-          />
-        </span>
+        <svg viewBox="0 0 20 20" className="size-5" fill="currentColor" aria-hidden="true">
+          <rect x="2" y="2" width="7" height="7" rx="2.2" />
+          <rect x="11" y="2" width="7" height="7" rx="2.2" opacity=".55" />
+          <rect x="2" y="11" width="7" height="7" rx="2.2" opacity=".55" />
+          <rect x="11" y="11" width="7" height="7" rx="2.2" />
+        </svg>
       </button>
       {drawer}
     </div>
