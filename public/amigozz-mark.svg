@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" viewBox="530 2195 415 550" role="img" aria-label="Amigozz">
+  <defs>
+    <style>
+      .st0 { fill: none; }
+      .st1 { fill: url(#linear-gradient2); }
+      .st2 { fill: url(#linear-gradient1); }
+      .st3 { fill: url(#linear-gradient); }
+      .st4 { fill: #0094f0; }
+      .st5 { clip-path: url(#clippath-1); }
+      .st6 { fill: #fff; }
+      .st7 { fill: #000100; }
+      .st8 { clip-path: url(#clippath); }
+    </style>
+    <clipPath id="clippath">
+      <polygon class="st0" points="540.55 2549.14 626.94 2399.52 626.99 2399.55 713.32 2250.02 738.22 2206.89 763.12 2250.02 849.45 2399.55 849.5 2399.52 935.89 2549.14 935.58 2549.32 869.54 2549.32 799.7 2428.37 799.7 2428.25 738.22 2321.76 676.73 2428.25 676.73 2428.37 606.9 2549.32 540.86 2549.32 540.55 2549.14"/>
+    </clipPath>
+    <linearGradient id="linear-gradient" x1="738.22" y1="2321.75" x2="738.22" y2="2432.11" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0094f0"/>
+      <stop offset="1" stop-color="#0058f0"/>
+    </linearGradient>
+    <clipPath id="clippath-1">
+      <path class="st0" d="M752.64,2528.65v205.72h-28.84v-205.72q7.15-.78,14.42-.78T752.64,2528.65M696.88,2534.53v143.14h-28.84v-129.31q2.01-1.29,4.07-2.52C680,2541.17,688.3,2537.4,696.88,2534.53ZM808.4,2548.36v129.31h-28.84v-143.14c8.58,2.87,16.88,6.64,24.77,11.31Q806.39,2547.06,808.4,2548.36Z"/>
+    </clipPath>
+    <linearGradient id="linear-gradient1" x1="738.22" y1="2539.13" x2="738.22" y2="2734.37" xlink:href="#linear-gradient"/>
+    <linearGradient id="linear-gradient2" x1="1515.05" y1="2578.25" x2="1596.89" y2="2578.25" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fdba74"/>
+      <stop offset="1" stop-color="#f97316"/>
+    </linearGradient>
+  </defs>
+  <g class="st8">
+    <rect class="st3" x="540.55" y="2206.89" width="395.33" height="342.43"/>
+  </g>
+  <path class="st4" d="M540.31,2549.32c19.5-35.51,48.3-65.2,83.11-85.81,33.7-19.95,72.95-31.4,114.8-31.4s81.1,11.45,114.8,31.4c34.81,20.61,63.61,50.3,83.11,85.81h-69.53c-12.14-14.34-26.63-26.62-42.88-36.24-24.98-14.79-54.21-23.28-85.5-23.28s-60.52,8.49-85.51,23.28c-16.24,9.62-30.73,21.9-42.87,36.24H540.31Z"/>
+  <g class="st5">
+    <rect class="st2" x="668.04" y="2527.87" width="140.37" height="206.5"/>
+  </g>
+</svg>

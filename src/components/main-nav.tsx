@@ -55,13 +55,17 @@ export const mainNavItems: NavItem[] = [
 const productLinks = [
   {
     href: products.pump.href,
-    label: "Petrol Pump Management",
+    label: "Petrozz",
+    logo: "/petrozz-powered-by.svg",
+    theme: "theme-petrozz",
     text: products.pump.short,
     Icon: Fuel,
   },
   {
     href: products.attendance.href,
-    label: "Amigozz Attendance & Payroll",
+    label: "Amigozz",
+    logo: "/amigozz-logo.svg",
+    theme: "theme-amigozz",
     text: products.attendance.short,
     Icon: Users,
   },
@@ -226,16 +230,12 @@ function MegaPanel({
             href={item.href}
             onClick={onNavigate}
             style={{ animationDelay: `${index * 60}ms` }}
-            className="pettroz-mega-item group flex gap-4 rounded-2xl border border-navy/10 bg-white p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-[0_16px_40px_-28px_#1a1c2950]"
+            className={cn("pettroz-mega-item group flex gap-4 rounded-2xl border border-navy/10 bg-white p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-[0_16px_40px_-28px_#1a1c2950]", item.theme)}
           >
-            <span className="inline-flex size-12 shrink-0 items-center justify-center text-primary transition-transform duration-300 group-hover:scale-110">
-              <item.Icon aria-hidden="true" className="size-5" />
-            </span>
             <div className="min-w-0">
-              <p className="text-base font-semibold text-navy transition-colors group-hover:text-primary">
-                {item.label}
-              </p>
-              <p className="mt-2 text-sm leading-6 text-muted-foreground">{item.text}</p>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={item.logo} alt={item.label} className="h-11 w-auto max-w-full transition-transform duration-300 group-hover:scale-[1.03]" />
+              <p className="mt-3 text-sm leading-6 text-muted-foreground">{item.text}</p>
               <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-navy transition-all group-hover:gap-2.5 group-hover:text-primary">
                 Learn more <ArrowUpRight className="size-3.5" />
               </span>
@@ -259,7 +259,7 @@ function MegaPanel({
         <div className="grid gap-4 lg:grid-cols-[1.45fr_1fr]">
           <section
             style={{ animationDelay: "40ms" }}
-            className="pettroz-mega-item overflow-hidden rounded-2xl border border-navy/10 bg-white"
+            className="pettroz-mega-item theme-petrozz overflow-hidden rounded-2xl border border-navy/10 bg-white"
           >
             <div className="flex justify-center border-b border-navy/10 px-5 py-4">
               <Link
@@ -267,11 +267,8 @@ function MegaPanel({
                 onClick={onNavigate}
                 className="inline-flex items-center justify-center gap-2.5 text-center text-lg font-bold tracking-tight text-navy transition-colors hover:text-primary"
               >
-                <Fuel
-                  aria-hidden
-                  className="size-6 shrink-0 text-primary"
-                />
-                Petrol Pump Management
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/petrozz-powered-by.svg" alt="Petrozz" className="h-9 w-auto" />
               </Link>
             </div>
             <div className="grid gap-5 p-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -288,7 +285,7 @@ function MegaPanel({
 
           <section
             style={{ animationDelay: "90ms" }}
-            className="pettroz-mega-item overflow-hidden rounded-2xl border border-navy/10 bg-white"
+            className="pettroz-mega-item theme-amigozz overflow-hidden rounded-2xl border border-navy/10 bg-white"
           >
             <div className="flex justify-center border-b border-navy/10 px-5 py-4">
               <Link
@@ -296,11 +293,8 @@ function MegaPanel({
                 onClick={onNavigate}
                 className="inline-flex items-center justify-center gap-2.5 text-center text-lg font-bold tracking-tight text-navy transition-colors hover:text-primary"
               >
-                <Users
-                  aria-hidden
-                  className="size-6 shrink-0 text-primary"
-                />
-                Amigozz Attendance & Payroll
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/amigozz-logo.svg" alt="Amigozz" className="h-9 w-auto" />
               </Link>
             </div>
             <div className="grid gap-5 p-5 sm:grid-cols-2">
@@ -322,7 +316,7 @@ function MegaPanel({
             style={{ animationDelay: "160ms" }}
             className="pettroz-mega-item flex flex-col gap-4 rounded-2xl border border-navy/10 bg-white px-5 py-4 sm:flex-row sm:items-center sm:justify-between"
           >
-            <div className="flex min-w-0 flex-1 flex-col gap-4 lg:flex-row lg:items-center lg:gap-8">
+            <div className="theme-petrozz flex min-w-0 flex-1 flex-col gap-4 lg:flex-row lg:items-center lg:gap-8">
               <Link
                 href={visibilityColumn.href}
                 scroll={false}
@@ -804,7 +798,6 @@ export function MobileNav({ activeHref }: { activeHref: string }) {
             </p>
             <ul className="mt-3 space-y-2">
               {productLinks.map((product) => {
-                const ProductIcon = product.Icon;
                 return (
                   <li key={product.href}>
                     <Link
@@ -812,12 +805,10 @@ export function MobileNav({ activeHref }: { activeHref: string }) {
                       onClick={navigate}
                       className="group flex items-start gap-3 rounded-2xl border border-navy/10 bg-white px-3.5 py-3.5 transition-colors hover:border-primary/30"
                     >
-                      <span className="mt-0.5 grid size-10 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary">
-                        <ProductIcon className="size-5" aria-hidden="true" />
-                      </span>
                       <span className="min-w-0 flex-1">
                         <span className="flex items-center justify-between gap-2">
-                          <span className="text-sm font-semibold text-navy">{product.label}</span>
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img src={product.logo} alt={product.label} className="h-8 w-auto max-w-[70%]" />
                           <ChevronRight
                             className="size-4 shrink-0 text-navy/30 transition-transform group-hover:translate-x-0.5 group-hover:text-primary"
                             aria-hidden="true"
@@ -1041,5 +1032,118 @@ export function MobileNav({ activeHref }: { activeHref: string }) {
       </button>
       {drawer}
     </div>
+  );
+}
+
+export const headerNavItems: NavItem[] = [
+  { href: "/products", label: "Products", mega: true },
+  { href: "/features", label: "Features", mega: true },
+  { href: "/solutions", label: "Solutions", mega: true },
+  { href: "/resources", label: "Resources", mega: true },
+  { href: "/pricing", label: "Pricing" },
+  { href: "/about", label: "Company" },
+];
+
+/** Plain header links (transparent header) with the same mega panels as the original desktop nav. */
+export function HeaderLinks({ activeHref }: { activeHref: string }) {
+  const [megaHref, setMegaHref] = useState<string | null>(null);
+  const [megaOpen, setMegaOpen] = useState(false);
+  const [megaHost, setMegaHost] = useState<HTMLElement | null>(null);
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const collapseTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (closeTimer.current) clearTimeout(closeTimer.current);
+      if (collapseTimer.current) clearTimeout(collapseTimer.current);
+    };
+  }, []);
+
+  function clearTimers() {
+    if (closeTimer.current) { clearTimeout(closeTimer.current); closeTimer.current = null; }
+    if (collapseTimer.current) { clearTimeout(collapseTimer.current); collapseTimer.current = null; }
+  }
+  function openMega(href: string) {
+    clearTimers();
+    setMegaHost(document.getElementById("pettroz-header-mega"));
+    setMegaHref(href);
+    requestAnimationFrame(() => setMegaOpen(true));
+  }
+  function closeMegaNow() {
+    clearTimers();
+    setMegaOpen(false);
+    collapseTimer.current = setTimeout(() => { setMegaHref(null); collapseTimer.current = null; }, MEGA_COLLAPSE_MS);
+  }
+  function scheduleCloseMega() {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+    closeTimer.current = setTimeout(closeMegaNow, 140);
+  }
+
+  const panel =
+    megaHref && megaHost
+      ? createPortal(
+          <div
+            className="pettroz-mega-shell hidden xl:grid"
+            data-open={megaOpen ? "true" : "false"}
+            onPointerEnter={clearTimers}
+            onPointerLeave={scheduleCloseMega}
+          >
+            <div className="pettroz-mega-clip">
+              <div className="pettroz-mega mx-[max(1.25rem,4vw)] overflow-hidden rounded-b-[16px] border border-navy/10 border-t-0 bg-white text-navy shadow-[0_24px_48px_-28px_#1a1c2948]">
+                <div className="site-container py-8">
+                  <MegaPanel openHref={megaHref} onNavigate={closeMegaNow} />
+                  {megaHref !== "/features" ? (
+                    <div className="pettroz-mega-item mt-6 flex justify-end" style={{ animationDelay: "220ms" }}>
+                      <Link
+                        href={megaHref}
+                        onClick={closeMegaNow}
+                        className="group inline-flex items-center gap-2 text-sm font-semibold text-navy transition-all hover:gap-3 hover:text-primary"
+                      >
+                        View all {headerNavItems.find((item) => item.href === megaHref)?.label.toLowerCase()}
+                        <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                      </Link>
+                    </div>
+                  ) : null}
+                </div>
+              </div>
+            </div>
+          </div>,
+          megaHost,
+        )
+      : null;
+
+  return (
+    <>
+      <nav
+        aria-label="Main"
+        className="fz-links"
+        onPointerLeave={scheduleCloseMega}
+        onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) closeMegaNow(); }}
+      >
+        {headerNavItems.map((item) => (
+          <Link
+            key={item.href}
+            href={item.href}
+            onClick={closeMegaNow}
+            onPointerEnter={(event) => {
+              if (event.pointerType === "touch") return;
+              if (item.mega) openMega(item.href); else closeMegaNow();
+            }}
+            onFocus={(event) => { if (item.mega && event.currentTarget.matches(":focus-visible")) openMega(item.href); }}
+            aria-current={activeHref === item.href ? "page" : undefined}
+            aria-expanded={item.mega ? megaOpen && megaHref === item.href : undefined}
+          >
+            {item.label}
+            {item.mega ? (
+              <ChevronDown
+                aria-hidden="true"
+                className={cn("transition-transform duration-300", megaOpen && megaHref === item.href && "rotate-180")}
+              />
+            ) : null}
+          </Link>
+        ))}
+      </nav>
+      {panel}
+    </>
   );
 }

@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { RouteScroll } from "@/components/route-scroll";
 import { SiteFooter } from "@/components/site-footer";
-import { SiteHeader } from "@/components/site-header";
+import { FintozHeader } from "@/components/fintoz-header";
+// import { SiteHeader } from "@/components/site-header"; // previous header, replaced by FintozHeader
 import { brand } from "@/lib/content";
 import "./globals.css";
+import "./home-fintoz.css";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -31,7 +33,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <a href="#main-content" className="fixed top-3 left-3 z-50 -translate-y-24 rounded-full bg-navy px-5 py-3 text-sm text-white focus:translate-y-0">
           Skip to content
         </a>
-        <SiteHeader />
+        {/* <SiteHeader /> (previous header) */}
+        <FintozHeader />
         <main id="main-content" tabIndex={-1}>{children}</main>
         <SiteFooter />
       </body>

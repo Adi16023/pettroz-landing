@@ -135,7 +135,7 @@ export default function FeaturesPage() {
   }, [product, themeSections]);
 
   return (
-    <>
+    <div className={product === "pump" ? "theme-petrozz" : "theme-amigozz"}>
       <Section className="pt-16 text-center lg:pt-20">
         <h1 className="mx-auto max-w-3xl text-4xl leading-[1.08] font-semibold tracking-[-0.05em] text-balance text-navy sm:text-5xl lg:text-6xl">
           Powerful Features. Simpler Operations.
@@ -238,6 +238,6 @@ export default function FeaturesPage() {
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 }

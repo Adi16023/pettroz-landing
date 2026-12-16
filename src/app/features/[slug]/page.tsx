@@ -27,7 +27,7 @@ export default async function FeatureDetailPage({ params }: PageProps<"/features
     .slice(0, 3);
 
   return (
-    <>
+    <div className={feature.product === "pump" ? "theme-petrozz" : "theme-amigozz"}>
       <Section className="pt-16 lg:pt-20">
         <div className="text-left">
           <Link
@@ -119,6 +119,6 @@ export default async function FeatureDetailPage({ params }: PageProps<"/features
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 }

@@ -10,7 +10,7 @@ export const metadata: Metadata = { title: products.pump.name };
 
 export default function PumpProductPage() {
   return (
-    <>
+    <div className={"theme-petrozz"}>
       <Section className="grid items-center gap-10 pt-16 lg:grid-cols-2 lg:gap-16">
         <div>
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -80,6 +80,6 @@ export default function PumpProductPage() {
         primary={{ href: "/book-demo", label: "Book a free demo" }}
         secondary={{ href: "/pricing", label: "Explore plans" }}
       />
-    </>
+    </div>
   );
 }

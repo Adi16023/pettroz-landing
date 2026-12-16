@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: products.attendance.name };
 
 export default function AttendanceProductPage() {
   return (
-    <>
+    <div className={"theme-amigozz"}>
       <Section className="grid items-center gap-10 pt-16 lg:grid-cols-2 lg:gap-16">
         <div>
         <Kicker>{products.attendance.heroKicker}</Kicker>
@@ -75,6 +75,6 @@ export default function AttendanceProductPage() {
         primary={{ href: "/book-demo", label: "Book Attendance Demo" }}
         secondary={{ href: "/contact", label: "Contact Sales" }}
       />
-    </>
+    </div>
   );
 }

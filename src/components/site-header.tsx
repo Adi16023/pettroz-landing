@@ -58,6 +58,8 @@ export function SiteHeader() {
     });
   }
 
+  if (pathname === "/") return null;
+
   return (
     <>
       <header className="fixed inset-x-0 top-0 z-[60] isolate bg-white">
