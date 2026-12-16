@@ -186,7 +186,8 @@ function ProductPreview({ product, animated, previewScreen }: { product: "pump" 
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src="/petrozz-white.svg" alt="" className="h-9 w-auto max-w-[9.5rem]" />
               ) : (
-                <span className="text-xl font-semibold tracking-tight text-white">Amigozz</span>
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src="/amigozz-white.svg" alt="" className="h-9 w-auto max-w-[9.5rem]" />
               )}
               <PanelLeftClose className="ml-auto size-4 text-white/70" />
             </div>

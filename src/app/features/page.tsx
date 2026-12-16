@@ -150,8 +150,8 @@ export default function FeaturesPage() {
         >
           {(
             [
-              { id: "pump" as const, label: "Petrol Pump Management" },
-              { id: "attendance" as const, label: "Amigozz Attendance & Payroll" },
+              { id: "pump" as const, label: "Petrozz", logo: "/petrozz-powered-by.svg" },
+              { id: "attendance" as const, label: "Amigozz", logo: "/amigozz-logo.svg" },
             ] as const
           ).map((item) => (
             <button
@@ -160,13 +160,14 @@ export default function FeaturesPage() {
               aria-pressed={product === item.id}
               onClick={() => setProduct(item.id)}
               className={cn(
-                "min-h-11 flex-1 cursor-pointer rounded-xl px-5 text-sm font-semibold transition-colors sm:px-6",
+                "flex min-h-14 flex-1 cursor-pointer items-center justify-center rounded-xl px-6 transition-all sm:px-8",
                 product === item.id
-                  ? "bg-primary text-white shadow-sm"
-                  : "bg-transparent text-navy hover:bg-white/70",
+                  ? "bg-white shadow-sm ring-2 ring-primary"
+                  : "bg-transparent opacity-60 hover:bg-white/70 hover:opacity-100",
               )}
             >
-              {item.label}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={item.logo} alt={item.label} className="h-9 w-auto" />
             </button>
           ))}
         </div>
