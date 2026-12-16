@@ -8,7 +8,7 @@ import { fuelBrandLogos } from "@/lib/content";
 const FE = "https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets";
 
 const WORDS = [
-  { word: "Sales", icon: "Chart%20increasing/3D/chart_increasing_3d" },
+  { word: "Sales", icon: "Label/3D/label_3d" },
   { word: "Stock", icon: "Fuel%20pump/3D/fuel_pump_3d" },
   { word: "Shifts", icon: "Tear-off%20calendar/3D/tear-off_calendar_3d" },
   { word: "Payroll", icon: "Dollar%20banknote/3D/dollar_banknote_3d" },
