@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import { pageMeta, pageSeo } from "@/lib/seo";
 import { H1, Kicker, Section } from "@/components/ui";
 
-export const metadata: Metadata = { title: "Privacy Policy" };
+export const metadata: Metadata = pageMeta("/privacy-policy", pageSeo["/privacy-policy"]);
 
 const topics = [
   "Employee personal information",

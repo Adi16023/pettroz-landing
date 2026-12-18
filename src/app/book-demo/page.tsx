@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import { pageMeta, pageSeo } from "@/lib/seo";
 import { LeadForm } from "@/components/lead-form";
 import { H1, Kicker, Lead, Section } from "@/components/ui";
 import { Check } from "@/lib/icons";
 
-export const metadata: Metadata = { title: "Book Free Demo" };
+export const metadata: Metadata = pageMeta("/book-demo", pageSeo["/book-demo"]);
 
 export default function BookDemoPage() {
   return (

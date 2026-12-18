@@ -6,6 +6,7 @@ import { ArrowLeft, ArrowUpRight, Check } from "@/lib/icons";
 import { AttendancePreview, PumpPreview } from "@/components/product-preview";
 import { ButtonLink, CtaBand, Section } from "@/components/ui";
 import { fuelBrandPageContent, fuelStationBrands, products, solutions } from "@/lib/content";
+import { brandSeo, pageMeta, solutionSeo } from "@/lib/seo";
 
 export function generateStaticParams() {
   return [
@@ -17,7 +18,10 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/solutions/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const brand = fuelStationBrands.find((b) => b.slug === slug);
-  if (brand) return { title: `${brand.name} Petrol Pump Management Software` };
+  const path = `/solutions/${slug}`;
+  if (brand) return pageMeta(path, brandSeo(brand.name));
+  const seo = solutionSeo[slug];
+  if (seo) return pageMeta(path, seo);
   return { title: solutions.find((s) => s.slug === slug)?.name ?? "Solution" };
 }
 

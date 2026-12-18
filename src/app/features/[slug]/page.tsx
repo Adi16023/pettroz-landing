@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, Check } from "@/lib/icons";
 import { ButtonLink, Section } from "@/components/ui";
 import { allFeatures } from "@/lib/content";
+import { featureSeo, pageMeta } from "@/lib/seo";
 import { getFeatureIcon } from "@/lib/feature-icons";
 
 export function generateStaticParams() {
@@ -13,7 +14,12 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/features/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const feature = allFeatures.find((f) => f.slug === slug);
-  return { title: feature?.name ?? "Feature" };
+  const path = `/features/${slug}`;
+  const seo = featureSeo[slug];
+  if (seo) return pageMeta(path, seo);
+  if (!feature) return { title: "Feature" };
+  const brand = feature.product === "pump" ? "Petrozz" : "Amigozz";
+  return pageMeta(path, { title: `${feature.name} | ${brand}`, description: feature.intro });
 }
 
 export default async function FeatureDetailPage({ params }: PageProps<"/features/[slug]">) {

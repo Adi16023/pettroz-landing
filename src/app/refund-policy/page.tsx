@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import { pageMeta, pageSeo } from "@/lib/seo";
 import { H1, Kicker, Section } from "@/components/ui";
 
-export const metadata: Metadata = { title: "Cancellation & Refund Policy" };
+export const metadata: Metadata = pageMeta("/refund-policy", pageSeo["/refund-policy"]);
 
 export default function RefundPage() {
   return (

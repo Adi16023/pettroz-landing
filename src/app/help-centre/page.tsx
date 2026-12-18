@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import { pageMeta, pageSeo } from "@/lib/seo";
 import { Suspense } from "react";
 import { ResourcesBrowse } from "@/components/resources-browse";
 import { Section } from "@/components/ui";
 import { fetchBlogPosts } from "@/lib/blog";
 
-export const metadata: Metadata = { title: "Help Centre" };
+export const metadata: Metadata = pageMeta("/help-centre", pageSeo["/help-centre"]);
 export const revalidate = 60;
 
 export default async function HelpCentrePage() {

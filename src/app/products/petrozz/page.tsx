@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { jsonLd, pageMeta, pageSeo, productLd } from "@/lib/seo";
 import Link from "next/link";
 import { ArrowUpRight, BookOpen, Building2, Users, Wallet } from "@/lib/icons";
 import { PumpCapabilities } from "@/components/pump-capabilities";
@@ -6,11 +7,24 @@ import { PumpPreview } from "@/components/product-preview";
 import { ButtonLink, CtaBand, H1, Kicker, Lead, Section } from "@/components/ui";
 import { products } from "@/lib/content";
 
-export const metadata: Metadata = { title: products.pump.name };
+export const metadata: Metadata = pageMeta("/products/petrozz", pageSeo["/products/petrozz"]);
 
 export default function PumpProductPage() {
   return (
     <div className={"theme-petrozz"}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: jsonLd(
+            productLd({
+              name: "Petrozz",
+              path: "/products/petrozz",
+              category: "BusinessApplication",
+              description: pageSeo["/products/petrozz"].description,
+            }),
+          ),
+        }}
+      />
       <Section className="grid items-center gap-10 pt-16 lg:grid-cols-2 lg:gap-16">
         <div>
         {/* eslint-disable-next-line @next/next/no-img-element */}

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { jsonLd, pageMeta, pageSeo, productLd } from "@/lib/seo";
 import Link from "next/link";
 import { ArrowUpRight, Building2, Check, MapPin, Wallet } from "@/lib/icons";
 import { AttendanceCapabilities } from "@/components/attendance-capabilities";
@@ -6,7 +7,7 @@ import { AttendancePreview } from "@/components/product-preview";
 import { ButtonLink, CtaBand, H1, Kicker, Lead, Section } from "@/components/ui";
 import { products, solutions } from "@/lib/content";
 
-export const metadata: Metadata = { title: products.attendance.name };
+export const metadata: Metadata = pageMeta("/products/amigozz", pageSeo["/products/amigozz"]);
 
 const people = [
   {
@@ -33,6 +34,19 @@ export default function AttendanceProductPage() {
   const audiences = solutions.filter((s) => s.product === "attendance");
   return (
     <div className="theme-amigozz">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: jsonLd(
+            productLd({
+              name: "Amigozz",
+              path: "/products/amigozz",
+              category: "BusinessApplication",
+              description: pageSeo["/products/amigozz"].description,
+            }),
+          ),
+        }}
+      />
       <Section className="grid items-center gap-10 pt-16 lg:grid-cols-2 lg:gap-16">
         <div>
           {/* eslint-disable-next-line @next/next/no-img-element */}

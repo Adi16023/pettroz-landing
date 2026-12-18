@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import { pageMeta, pageSeo } from "@/lib/seo";
 import { AttendancePreview, PumpPreview } from "@/components/product-preview";
 import { ButtonLink, Card, H1, Kicker, Lead, Section } from "@/components/ui";
 import { products } from "@/lib/content";
 
-export const metadata: Metadata = { title: "Products" };
+export const metadata: Metadata = pageMeta("/products", pageSeo["/products"]);
 
 export default function ProductsPage() {
   return (

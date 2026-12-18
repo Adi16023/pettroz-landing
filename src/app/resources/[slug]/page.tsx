@@ -21,14 +21,16 @@ export async function generateMetadata({ params }: PageProps<"/resources/[slug]"
   const post = await fetchBlogPost(slug);
   if (!post || post.type === "article") return { title: "Article" };
   const description = post.excerpt?.trim() || undefined;
-  const keywords = (post.tags ?? []).map((tag) => tag.trim()).filter(Boolean);
   return {
     title: post.title,
     description,
-    keywords: keywords.length ? keywords : undefined,
+    alternates: { canonical: `/resources/${slug}` },
     openGraph: {
       title: post.title,
       description,
+      url: `/resources/${slug}`,
+      siteName: "Fintoz",
+      locale: "en_IN",
       type: "article",
       images: post.coverUrl ? [{ url: post.coverUrl }] : undefined,
     },

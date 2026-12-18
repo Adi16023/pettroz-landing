@@ -1,9 +1,13 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "@/lib/icons";
 import { HomeFaq } from "@/components/home-faq";
 import { HomeHero } from "@/components/home-hero";
 import { HomeStories } from "@/components/home-stories";
 import { Section } from "@/components/ui";
+import { pageMeta, pageSeo } from "@/lib/seo";
+
+export const metadata: Metadata = pageMeta("/", pageSeo["/"]);
 
 /*
 const pumpFeatures = [
