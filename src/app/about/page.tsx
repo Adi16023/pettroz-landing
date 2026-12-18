@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { pageMeta, pageSeo } from "@/lib/seo";
+import { withSeo } from "@/lib/seo-overrides";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -20,7 +21,7 @@ import {
 import { ButtonLink, CtaBand, Section } from "@/components/ui";
 import { products } from "@/lib/content";
 
-export const metadata: Metadata = pageMeta("/about", pageSeo["/about"]);
+export const generateMetadata = (): Promise<Metadata> => withSeo("/about", pageMeta("/about", pageSeo["/about"]));
 
 const storyPoints: { title: string; text: string; Icon: IconComponent }[] = [
   {

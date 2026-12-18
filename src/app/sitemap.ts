@@ -1,12 +1,14 @@
 import type { MetadataRoute } from "next";
 import { allFeatures, solutions } from "@/lib/content";
 import { fetchBlogPosts } from "@/lib/blog";
+import { fetchSeoOverrides, publicPath } from "@/lib/seo-overrides";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = "https://fintoz.co";
-  const [blogs, articles] = await Promise.all([
+  const [blogs, articles, overrides] = await Promise.all([
     fetchBlogPosts("blog"),
     fetchBlogPosts("article"),
+    fetchSeoOverrides(),
   ]);
   const paths = [
     "",
@@ -32,5 +34,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...articles.map((a) => `/help-centre/${a.slug}`),
     ...blogs.map((p) => `/resources/${p.slug}`),
   ];
-  return paths.map((path) => ({ url: `${base}${path}` }));
+  // Pages hidden from search leave the sitemap; pages with a custom address list that address.
+  return paths
+    .filter((path) => !overrides[path || "/"]?.noindex)
+    .map((path) => ({ url: `${base}${path ? publicPath(overrides, path) : ""}` }));
 }

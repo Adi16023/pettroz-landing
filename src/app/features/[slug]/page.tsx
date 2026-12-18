@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowUpRight, Check } from "@/lib/icons";
 import { ButtonLink, Section } from "@/components/ui";
 import { allFeatures } from "@/lib/content";
 import { featureSeo, pageMeta } from "@/lib/seo";
+import { withSeo } from "@/lib/seo-overrides";
 import { getFeatureIcon } from "@/lib/feature-icons";
 
 export function generateStaticParams() {
@@ -13,6 +14,12 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/features/[slug]">): Promise<Metadata> {
   const { slug } = await params;
+  // The /features layout may be hidden from search by the admin; its pages are not.
+  const base = baseMetadata(slug).then((metadata) => ({ robots: { index: true, follow: true }, ...metadata }));
+  return withSeo(`/features/${slug}`, base);
+}
+
+async function baseMetadata(slug: string): Promise<Metadata> {
   const feature = allFeatures.find((f) => f.slug === slug);
   const path = `/features/${slug}`;
   const seo = featureSeo[slug];

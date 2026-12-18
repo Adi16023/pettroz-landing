@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { pageMeta, pageSeo } from "@/lib/seo";
+import { withSeo } from "@/lib/seo-overrides";
 import { H1, Kicker, Section } from "@/components/ui";
 
-export const metadata: Metadata = pageMeta("/refund-policy", pageSeo["/refund-policy"]);
+export const generateMetadata = (): Promise<Metadata> => withSeo("/refund-policy", pageMeta("/refund-policy", pageSeo["/refund-policy"]));
 
 export default function RefundPage() {
   return (

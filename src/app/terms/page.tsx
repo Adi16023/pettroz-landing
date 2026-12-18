@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { pageMeta, pageSeo } from "@/lib/seo";
+import { withSeo } from "@/lib/seo-overrides";
 import { H1, Kicker, Section } from "@/components/ui";
 
-export const metadata: Metadata = pageMeta("/terms", pageSeo["/terms"]);
+export const generateMetadata = (): Promise<Metadata> => withSeo("/terms", pageMeta("/terms", pageSeo["/terms"]));
 
 export default function TermsPage() {
   return (

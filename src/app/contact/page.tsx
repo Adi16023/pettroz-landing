@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { pageMeta, pageSeo } from "@/lib/seo";
+import { withSeo } from "@/lib/seo-overrides";
 import Link from "next/link";
 import { LeadForm } from "@/components/lead-form";
 import { ArrowRight, BadgeHelp, Layers3, Presentation } from "@/lib/icons";
 import { H1, Kicker, Lead, Section } from "@/components/ui";
 import { brand } from "@/lib/content";
 
-export const metadata: Metadata = pageMeta("/contact", pageSeo["/contact"]);
+export const generateMetadata = (): Promise<Metadata> => withSeo("/contact", pageMeta("/contact", pageSeo["/contact"]));
 
 export default function ContactPage() {
   return (

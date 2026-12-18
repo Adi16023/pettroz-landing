@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { pageMeta, pageSeo } from "@/lib/seo";
+import { withSeo } from "@/lib/seo-overrides";
 import { H1, Kicker, Section } from "@/components/ui";
 
-export const metadata: Metadata = pageMeta("/privacy-policy", pageSeo["/privacy-policy"]);
+export const generateMetadata = (): Promise<Metadata> => withSeo("/privacy-policy", pageMeta("/privacy-policy", pageSeo["/privacy-policy"]));
 
 const topics = [
   "Employee personal information",

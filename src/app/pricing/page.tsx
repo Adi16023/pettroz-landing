@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { pageMeta, pageSeo } from "@/lib/seo";
+import { withSeo } from "@/lib/seo-overrides";
 import Link from "next/link";
 import { ArrowUpRight, Cash, ShieldCheck, Headset, Layers } from "@/lib/icons";
 import { HomeFaq } from "@/components/home-faq";
@@ -7,7 +8,7 @@ import { PricingPlans } from "@/components/pricing-plans";
 import { CtaBand, Section } from "@/components/ui";
 import { pricingFaqs } from "@/lib/content";
 
-export const metadata: Metadata = pageMeta("/pricing", pageSeo["/pricing"]);
+export const generateMetadata = (): Promise<Metadata> => withSeo("/pricing", pageMeta("/pricing", pageSeo["/pricing"]));
 
 const included = [
   { Icon: Cash, title: "Monthly or annual billing", text: "Plans are billed in INR, with monthly and annual options. Billing terms are confirmed before you subscribe." },

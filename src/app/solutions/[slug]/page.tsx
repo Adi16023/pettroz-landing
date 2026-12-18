@@ -7,6 +7,7 @@ import { AttendancePreview, PumpPreview } from "@/components/product-preview";
 import { ButtonLink, CtaBand, Section } from "@/components/ui";
 import { fuelBrandPageContent, fuelStationBrands, products, solutions } from "@/lib/content";
 import { brandSeo, pageMeta, solutionSeo } from "@/lib/seo";
+import { withSeo } from "@/lib/seo-overrides";
 
 export function generateStaticParams() {
   return [
@@ -17,6 +18,10 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/solutions/[slug]">): Promise<Metadata> {
   const { slug } = await params;
+  return withSeo(`/solutions/${slug}`, baseMetadata(slug));
+}
+
+async function baseMetadata(slug: string): Promise<Metadata> {
   const brand = fuelStationBrands.find((b) => b.slug === slug);
   const path = `/solutions/${slug}`;
   if (brand) return pageMeta(path, brandSeo(brand.name));

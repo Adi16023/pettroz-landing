@@ -6,8 +6,9 @@ import { HomeHero } from "@/components/home-hero";
 import { HomeStories } from "@/components/home-stories";
 import { Section } from "@/components/ui";
 import { pageMeta, pageSeo } from "@/lib/seo";
+import { withSeo } from "@/lib/seo-overrides";
 
-export const metadata: Metadata = pageMeta("/", pageSeo["/"]);
+export const generateMetadata = (): Promise<Metadata> => withSeo("/", pageMeta("/", pageSeo["/"]));
 
 /*
 const pumpFeatures = [

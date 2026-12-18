@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { pageMeta, pageSeo } from "@/lib/seo";
+import { withSeo } from "@/lib/seo-overrides";
 import { LeadForm } from "@/components/lead-form";
 import { H1, Kicker, Lead, Section } from "@/components/ui";
 import { Check } from "@/lib/icons";
 
-export const metadata: Metadata = pageMeta("/book-demo", pageSeo["/book-demo"]);
+export const generateMetadata = (): Promise<Metadata> => withSeo("/book-demo", pageMeta("/book-demo", pageSeo["/book-demo"]));
 
 export default function BookDemoPage() {
   return (

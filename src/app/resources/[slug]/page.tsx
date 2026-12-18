@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withSeo } from "@/lib/seo-overrides";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowUpRight, ChevronRight } from "@/lib/icons";
@@ -9,7 +10,7 @@ import { blogCardDescription, fetchBlogPost, fetchBlogPosts } from "@/lib/blog";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://fintoz.co";
 
-export const revalidate = 60;
+export const dynamic = "force-dynamic";
 
 export async function generateStaticParams() {
   const posts = await fetchBlogPosts("blog");
@@ -18,6 +19,10 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/resources/[slug]">): Promise<Metadata> {
   const { slug } = await params;
+  return withSeo(`/resources/${slug}`, baseMetadata(slug));
+}
+
+async function baseMetadata(slug: string): Promise<Metadata> {
   const post = await fetchBlogPost(slug);
   if (!post || post.type === "article") return { title: "Article" };
   const description = post.excerpt?.trim() || undefined;

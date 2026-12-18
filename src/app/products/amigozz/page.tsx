@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { jsonLd, pageMeta, pageSeo, productLd } from "@/lib/seo";
+import { withSeo } from "@/lib/seo-overrides";
 import Link from "next/link";
 import { ArrowUpRight, Building2, Check, MapPin, Wallet } from "@/lib/icons";
 import { AttendanceCapabilities } from "@/components/attendance-capabilities";
@@ -7,7 +8,7 @@ import { AttendancePreview } from "@/components/product-preview";
 import { ButtonLink, CtaBand, H1, Kicker, Lead, Section } from "@/components/ui";
 import { products, solutions } from "@/lib/content";
 
-export const metadata: Metadata = pageMeta("/products/amigozz", pageSeo["/products/amigozz"]);
+export const generateMetadata = (): Promise<Metadata> => withSeo("/products/amigozz", pageMeta("/products/amigozz", pageSeo["/products/amigozz"]));
 
 const people = [
   {

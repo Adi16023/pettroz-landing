@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { pageMeta, pageSeo } from "@/lib/seo";
+import { withSeo } from "@/lib/seo-overrides";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Building2, Check, LayoutGrid, Store, Users, Fuel } from "@/lib/icons";
 import { CtaBand, Section } from "@/components/ui";
 import { fuelStationBrands, petrolPumpSolutions, products, solutions } from "@/lib/content";
 
-export const metadata: Metadata = pageMeta("/solutions", pageSeo["/solutions"]);
+export const generateMetadata = (): Promise<Metadata> => withSeo("/solutions", pageMeta("/solutions", pageSeo["/solutions"]));
 
 const pumpIcons = [Store, Users, Building2, LayoutGrid, Fuel];
 
